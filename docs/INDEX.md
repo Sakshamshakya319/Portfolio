@@ -8,7 +8,7 @@
 
 ## 1. Documentation Map & Navigation
 
-Welcome to the comprehensive technical documentation for **Living Portfolio**. Use the directory below to navigate across system specifications, architectural decisions, and operational workflows:
+Welcome to the comprehensive technical and design documentation for **Living Portfolio**. Use the directory below to navigate across system specifications, architectural decisions, creative design research, and operational workflows:
 
 ```mermaid
 graph TD
@@ -34,6 +34,21 @@ graph TD
 
     Des --> D_Vis["DESIGN_VISION.md"]
     Des --> E_Ovr["EXPERIENCE_OVERVIEW.md"]
+    Des --> Res["research/ (Task 1.3 Library)"]
+
+    Res --> R_Prop["CREATIVE_DIRECTION_PROPOSAL.md"]
+    Res --> R_Dirs["CREATIVE_DIRECTIONS.md"]
+    Res --> R_Motif["SIGNATURE_VISUAL_MOTIF.md"]
+    Res --> R_Mood["THEME_MOODBOARDS.md"]
+    Res --> R_Home["HOMEPAGE_COMPOSITION.md"]
+    Res --> R_Type["TYPOGRAPHY_EXPLORATION.md"]
+    Res --> R_Lib["REFERENCE_LIBRARY.md"]
+    Res --> R_Int["INTERACTION_REFERENCE_LIBRARY.md"]
+    Res --> R_Feas["TECHNICAL_FEASIBILITY.md"]
+    Res --> R_Eval["DESIGN_EVALUATION_MATRIX.md"]
+    Res --> R_Apple["APPLE_WELCOME_RESEARCH.md"]
+    Res --> R_Brand["BRAND_IDENTITY_EXPLORATION.md"]
+    Res --> R_Res["DESIGN_RESEARCH.md"]
 
     Work --> Dev_R["DEVELOPMENT_ROADMAP.md"]
     Work --> Dev_W["DEVELOPMENT_WORKFLOW.md"]
@@ -65,9 +80,23 @@ graph TD
 - [**Security Architecture & Threat Model**](./architecture/SECURITY_ARCHITECTURE.md) — Zero-Trust Cloudflare Access model, CSP directives, XSS/SQLi mitigations, and audit logging.
 - [**Architecture Decision Records (ADRs)**](./architecture/ARCHITECTURE_DECISIONS.md) — Formal records (ADR-001 through ADR-006) capturing pivotal architectural choices.
 
-### 2.3. Design & Creative Development (`docs/design/`)
+### 2.3. Design & Creative Research (`docs/design/` & `docs/design/research/`)
 - [**Design Vision**](./design/DESIGN_VISION.md) — Human-crafted visual philosophy, anti-patterns to avoid, and aesthetic foundations for all 5 themes.
 - [**Experience Overview**](./design/EXPERIENCE_OVERVIEW.md) — Storyboard mechanics for the "From Thought to Creation" intro experience, theme engine synchronization, and hardware fallbacks.
+- **Task 1.3 Creative Research Library (`docs/design/research/`):**
+  - [**Creative Direction Proposal**](./design/research/CREATIVE_DIRECTION_PROPOSAL.md) — Master proposal: brand personality, hybrid direction, motif, typography, and decisions for approval.
+  - [**Creative Directions**](./design/research/CREATIVE_DIRECTIONS.md) — In-depth analysis of Direction A (Evolving Identity), B (Living Archive), C (Systems Interface), and the Hybrid.
+  - [**Signature Visual Motif**](./design/research/SIGNATURE_VISUAL_MOTIF.md) — 5 original procedural motif proposals and weighted evaluation (Polyhedral Lattice recommended).
+  - [**Theme Moodboards**](./design/research/THEME_MOODBOARDS.md) — Moodboards and specs for Obsidian, Canvas, Terminal, Blueprint, and Focus.
+  - [**Homepage Composition**](./design/research/HOMEPAGE_COMPOSITION.md) — 6-chapter editorial narrative layout with asymmetrical scale shifts.
+  - [**Typography Exploration**](./design/research/TYPOGRAPHY_EXPLORATION.md) — Tripartite typography system (Sans, Serif, Mono) with self-hostable open font shortlists.
+  - [**Benchmark Reference Library**](./design/research/REFERENCE_LIBRARY.md) — 15 field benchmarks (Bruno Simon, Maxime Heckel, Rauno Freiberg, Maggie Appleton, Stripe, etc.).
+  - [**Interaction Reference Library**](./design/research/INTERACTION_REFERENCE_LIBRARY.md) — Curated 21st component patterns (text reveal, command palette, 3D cards, toggles).
+  - [**Technical Feasibility**](./design/research/TECHNICAL_FEASIBILITY.md) — Creative tech mapping to Three.js, R3F, GLSL, GSAP, Motion, Lenis, and React Flow.
+  - [**Design Evaluation Matrix**](./design/research/DESIGN_EVALUATION_MATRIX.md) — 9-criteria weighted comparative matrix scoring the creative directions.
+  - [**Apple Welcome Research**](./design/research/APPLE_WELCOME_RESEARCH.md) — Deconstructing Apple's onboarding principles vs our original "From Thought to Creation" narrative.
+  - [**Brand Identity Exploration**](./design/research/BRAND_IDENTITY_EXPLORATION.md) — The "Always Building" ethos and the Thought → Exploration → Creation → Evolution arc.
+  - [**Design Research Synthesis**](./design/research/DESIGN_RESEARCH.md) — Executive summary of creative research and methodology.
 
 ### 2.4. Workflows & Quality (`docs/workflows/`)
 - [**Development Roadmap**](./workflows/DEVELOPMENT_ROADMAP.md) — 14-phase development progression and detailed Phase 1 task breakdown (Tasks 1.1 through 1.10).
@@ -86,7 +115,7 @@ graph TD
 ## 3. Recommended Reading Order
 
 1. Start with [**Project Vision**](./requirements/PROJECT_VISION.md) to understand the project philosophy and goals.
-2. Review [**System Architecture**](./architecture/SYSTEM_ARCHITECTURE.md) and [**Architecture Decision Records**](./architecture/ARCHITECTURE_DECISIONS.md) to grasp the edge-native technical foundation.
-3. Consult [**Cloudflare Free-Tier Constraints**](./deployment/FREE_TIER_CONSTRAINTS.md) to understand the operating boundaries and zero-cost guarantees.
-4. Reference [**Development Workflow**](./workflows/DEVELOPMENT_WORKFLOW.md) and [**Skills and MCP Guide**](./workflows/SKILLS_AND_MCP_GUIDE.md) before writing or reviewing code.
+2. Review [**Creative Direction Proposal**](./design/research/CREATIVE_DIRECTION_PROPOSAL.md) and [**Creative Directions**](./design/research/CREATIVE_DIRECTIONS.md) for the visual identity proposal.
+3. Review [**System Architecture**](./architecture/SYSTEM_ARCHITECTURE.md) and [**Architecture Decision Records**](./architecture/ARCHITECTURE_DECISIONS.md) to grasp the edge-native technical foundation.
+4. Consult [**Cloudflare Free-Tier Constraints**](./deployment/FREE_TIER_CONSTRAINTS.md) to understand operating boundaries and zero-cost guarantees.
 5. Track current status in [**Project Progress Tracker**](./workflows/PROJECT_PROGRESS.md).
