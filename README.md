@@ -1,220 +1,124 @@
 # Living Portfolio
 
 > **Brand Identity:** Always Building  
-> **Current Phase:** Phase 1 — Project Foundation  
-> **Task Status:** Task 1.1 Complete (Project Initialization and Architectural Scaffolding)
+> **Current Phase:** Phase 1 — Project Foundation & Design Planning  
+> **Task Status:** Task 1.2 Complete (Project Documentation, Architecture & Agent Rules)  
+> **Progress Tracker:** [docs/workflows/PROJECT_PROGRESS.md](docs/workflows/PROJECT_PROGRESS.md)  
+> **Master Documentation:** [docs/INDEX.md](docs/INDEX.md)  
 
 ---
 
-## 1. Project Vision
+## 1. Project Overview & Vision
 
-**Living Portfolio** is a premium, interactive, production-ready personal portfolio platform and private Content Management System (CMS). Built with an original visual identity ("Always Building"), it bridges high-performance web engineering with creative development, featuring immersive WebGL experiences, editorial journals, interactive developer labs, and seamless edge deployment.
+**Living Portfolio** is a premium, interactive personal portfolio platform and private Content Management System (CMS). Built with an authentic, human-engineered visual identity ("Always Building"), it bridges high-performance edge web engineering with creative development.
+
+The platform combines 10 core subsystems:
+1. **Digital Identity:** Interactive career overview, capability matrix, and verified milestones.
+2. **"From Thought to Creation" Experience:** Signature multi-stage opening interactive journey.
+3. **Five Shared Experience Themes:** Obsidian, Canvas, Terminal, Blueprint, and Focus.
+4. **Interactive Project Explorer:** In-depth case studies with interactive architecture diagrams.
+5. **Digital Journal:** Technical blog with Shiki syntax highlighting and interactive embeds.
+6. **Developer Lab:** Creative coding sandbox for GLSL shaders, simulations, and experimental UI.
+7. **Universal Command Palette (`Cmd+K`):** Global navigation, theme switching, and instant search.
+8. **Living Activity Timeline:** Automated chronological stream of deployments and releases.
+9. **Private Edge CMS:** Zero-trust secured studio for real-time portfolio management.
+10. **Zero-Cost Edge Infrastructure:** 100% operation within Cloudflare free-tier boundaries.
+
+For complete vision and requirements, see [docs/requirements/PROJECT_VISION.md](docs/requirements/PROJECT_VISION.md).
 
 ---
 
 ## 2. Technology Stack
 
-### Initial Core Stack (Implemented in Task 1.1)
-- **Framework:** [Next.js](https://nextjs.org/) (App Router, Server Components by default)
-- **Library:** [React](https://react.dev/) 19
-- **Language:** [TypeScript](https://www.typescriptlang.org/) (Strict mode enabled)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/) v4
-- **Linting:** [ESLint](https://eslint.org/) 9
-- **Package Manager:** `npm`
+### Current Core Foundation (Implemented & Verified)
+- **Framework:** [Next.js](https://nextjs.org/) 16.4.6 (App Router, Server Components by default)
+- **UI Library:** [React](https://react.dev/) 19.3.0
+- **Language:** [TypeScript](https://www.typescriptlang.org/) 5.x (Strict mode enabled)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/) 4.3.3 (Turbopack native loader)
+- **Linter:** [ESLint](https://eslint.org/) 9.x (Core Web Vitals & TypeScript flat config)
+- **Package Manager:** `npm` (Node.js v24.19 / npm 12.0)
 - **Version Control:** `Git`
 
-### Planned Future Stack (To be integrated in subsequent phases)
+### Planned Technologies (Phased Integration)
 - **UI & State:** `shadcn/ui`, `Zustand`, `Lucide React`, `cmdk`, `Zod`
 - **Creative Development:** `Three.js`, `React Three Fiber`, `Drei`, `GSAP`, `Motion`, `GLSL Shaders`, `Lenis`
-- **Content Management:** `Tiptap`, `Shiki`, `React Flow`
-- **Backend & Edge Infrastructure:** `Drizzle ORM`, `Cloudflare D1`, `Cloudflare Workers`, `OpenNext` (`@opennextjs/cloudflare`), `Wrangler`, `Cloudflare Access`, `Cloudflare Turnstile`, `Cloudflare Web Analytics`
+- **Content & Visualizers:** `Tiptap`, `Shiki`, `React Flow`
+- **Edge Backend & Data:** `Drizzle ORM`, `Cloudflare D1`, `Cloudflare Workers` (via `@opennextjs/cloudflare`), `Wrangler`, `Cloudflare Access`, `Cloudflare Turnstile`, `Cloudflare Web Analytics`
+
+For complete technology specifications and compatibility analysis, see [docs/architecture/TECH_STACK.md](docs/architecture/TECH_STACK.md).
 
 ---
 
-## 3. Architectural Principles
+## 3. Architecture Summary
 
-1. **Feature-Based Modular Architecture:** Code is organized by business feature (`features/identity`, `features/projects`, `features/journal`, etc.) rather than technical role alone.
-2. **Separation of Concerns:** Clear boundary between frontend presentation, business features, server services, and database queries.
-3. **Server Components by Default:** Minimize client-side bundle size; client components are designated explicitly only when interactivity requires them.
-4. **Reusable & Centralized Tokens:** Reusable UI components and unified design tokens across multiple themes.
-5. **Shared Content Across Themes:** Five interactive experience themes (Obsidian, Canvas, Terminal, Blueprint, Focus) share unified routes, database models, and CMS content.
-6. **Lazy Loading for Heavy Assets:** WebGL scenes, 3D models, and heavy animation libraries are isolated and dynamically loaded on demand.
-7. **Strict Public vs. Admin Separation:** Public visitor routes and administrative CMS routes are cleanly segregated into route groups `(public)` and `(admin)`.
-8. **Cloudflare Workers Compatibility:** Every runtime dependency is evaluated for edge compatibility without reliance on unsupported Node.js native APIs.
-9. **Accessibility & Responsive Design:** Mobile-first architecture and semantic HTML ensuring high WCAG compliance.
-10. **Security & Performance by Design:** Secrets never leak to client bundles; automated security gates and static analysis.
+Living Portfolio follows an **edge-native serverless hybrid architecture**:
+- **Stateless Edge Compute:** Hosted on Cloudflare Workers using OpenNext.
+- **Relational Storage:** Cloudflare D1 serverless SQLite managed with Drizzle ORM.
+- **Client/Server Boundary:** Server Components handle data fetching and HTML streaming; client islands handle interactive WebGL and UI micro-interactions.
+- **Zero-Cost Media:** Bundled via Cloudflare Workers Static Assets (`run_worker_first: false`), saving Worker invocation quotas.
+- **Zero-Trust CMS:** Secured via Cloudflare Access identity validation and server-side JWT verification.
 
----
-
-## 4. Planned Experience Themes
-
-The platform will support five interactive themes sharing the same underlying data:
-1. **Obsidian** — Cinematic digital identity.
-2. **Canvas** — Editorial digital journal.
-3. **Terminal** — Developer-inspired interactive console experience.
-4. **Blueprint** — Technical, engineering-focused architectural layout.
-5. **Focus** — Ultra-minimalist, distraction-free professional view.
+For architectural diagrams and decisions, see:
+- [System Architecture](docs/architecture/SYSTEM_ARCHITECTURE.md)
+- [Frontend Architecture](docs/architecture/FRONTEND_ARCHITECTURE.md)
+- [Backend Architecture](docs/architecture/BACKEND_ARCHITECTURE.md)
+- [Database Overview](docs/architecture/DATABASE_OVERVIEW.md)
+- [Security Architecture](docs/architecture/SECURITY_ARCHITECTURE.md)
+- [Architecture Decision Records (ADRs)](docs/architecture/ARCHITECTURE_DECISIONS.md)
 
 ---
 
-## 5. Folder Structure Overview
-
-```text
-living-portfolio/
-│
-├── docs/                      # Architectural, design, and deployment documentation
-│   ├── architecture/
-│   ├── design/
-│   ├── requirements/
-│   ├── workflows/
-│   └── deployment/
-│
-├── public/                    # Static public assets
-│   ├── fonts/
-│   ├── images/
-│   ├── icons/
-│   ├── models/                # 3D models (GLTF/GLB)
-│   ├── textures/              # WebGL textures
-│   └── assets/
-│
-├── src/
-│   ├── app/                   # Next.js App Router root
-│   │   ├── (public)/          # Visitor-facing public routes (initial homepage)
-│   │   ├── (admin)/           # Private CMS routes
-│   │   ├── api/               # Edge API route handlers
-│   │   ├── layout.tsx         # Root layout
-│   │   └── globals.css        # Tailwind styles & design tokens
-│   │
-│   ├── components/            # Reusable UI components
-│   │   ├── ui/                # Core primitives (buttons, inputs, dialogs)
-│   │   ├── layout/            # Layout wrappers (headers, footers, containers)
-│   │   ├── shared/            # Cross-feature shared components
-│   │   └── navigation/        # Menus, breadcrumbs, navigation bars
-│   │
-│   ├── features/              # Domain-driven feature modules
-│   │   ├── identity/          # Bio, digital identity, hero
-│   │   ├── projects/          # Interactive project explorer
-│   │   ├── journal/           # Technical blog & articles
-│   │   ├── lab/               # Developer experiments & interactive widgets
-│   │   ├── activity/          # Living activity timeline
-│   │   ├── command-palette/   # Universal Cmd+K search & navigation
-│   │   ├── contact/           # Contact form & communication
-│   │   └── admin/             # CMS management interface
-│   │
-│   ├── experience/            # Interactive storytelling & user preferences
-│   │   ├── intro/             # Thought to Creation opening experience
-│   │   ├── transitions/       # Page & theme transition orchestration
-│   │   └── preferences/       # Experience toggles (sound, reduced motion, theme)
-│   │
-│   ├── webgl/                 # Creative 3D / WebGL systems
-│   │   ├── scenes/            # Three.js scene definitions
-│   │   ├── shaders/           # Custom GLSL shaders
-│   │   ├── materials/         # Custom shader materials
-│   │   ├── geometries/        # Procedural geometries
-│   │   ├── effects/           # Post-processing pipelines
-│   │   └── utils/             # WebGL helpers & math utilities
-│   │
-│   ├── animations/            # Motion systems & scroll drivers
-│   │   ├── gsap/              # GSAP timelines & scroll triggers
-│   │   ├── motion/            # Motion (Framer Motion) definitions
-│   │   └── scroll/            # Smooth scrolling (Lenis) orchestration
-│   │
-│   ├── themes/                # Theme engine
-│   │   ├── tokens/            # Design tokens for all 5 themes
-│   │   ├── configurations/    # Theme definitions (Obsidian, Canvas, etc.)
-│   │   └── providers/         # Theme context providers
-│   │
-│   ├── editor/                # CMS rich text & block editor
-│   │   ├── extensions/        # Tiptap custom extensions
-│   │   ├── blocks/            # Custom block nodes
-│   │   └── renderers/         # Block rendering components
-│   │
-│   ├── stores/                # Global client state (Zustand)
-│   ├── hooks/                 # Custom React hooks
-│   ├── types/                 # Shared TypeScript interfaces & types
-│   ├── constants/             # Application constants
-│   ├── config/                # Environment & runtime configuration
-│   ├── providers/             # Root and feature React context providers
-│   │
-│   ├── server/                # Server-side business logic
-│   │   ├── services/          # Core domain services
-│   │   ├── repositories/      # Data access layer
-│   │   ├── authentication/    # Auth verification logic
-│   │   └── authorization/     # Access policies & role checking
-│   │
-│   ├── db/                    # Database layer (D1 / Drizzle)
-│   │   ├── schema/            # Drizzle table schemas
-│   │   └── queries/           # Type-safe SQL queries
-│   │
-│   └── lib/                   # Utility libraries & security helpers
-│       ├── utils/             # Shared helpers
-│       └── security/          # Sanitization, hashing, cryptographic helpers
-│
-├── drizzle/                   # Drizzle migration files
-├── scripts/                   # Build and development automation scripts
-│
-├── tests/                     # Test suites
-│   ├── unit/                  # Unit tests
-│   ├── integration/           # Integration tests
-│   └── e2e/                   # Playwright end-to-end tests
-│
-├── .env.example               # Environment variables template
-├── .gitignore                 # Git ignore specifications
-├── README.md                  # Project documentation
-├── package.json               # Package definitions & scripts
-├── tsconfig.json              # TypeScript strict configuration
-├── next.config.ts             # Next.js configuration
-└── eslint.config.mjs          # Flat ESLint configuration
-```
-
----
-
-## 6. Local Development
+## 4. Local Development
 
 ### Prerequisites
-- Node.js `20.x` or higher (verified on Node `v24.19.0`)
+- Node.js `20.x` or higher (verified on `v24.19.0`)
 - `npm` `10.x` or higher (verified on `12.0.2`)
 
-### Getting Started
+### Quick Start
+```bash
+# 1. Install dependencies
+npm install
 
-1. **Clone and install dependencies:**
-   ```bash
-   npm install
-   ```
+# 2. Configure local environment variables
+cp .env.example .env.local
 
-2. **Setup environment variables:**
-   ```bash
-   cp .env.example .env.local
-   ```
+# 3. Start local development server
+npm run dev
 
-3. **Start the local development server:**
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:3000](http://localhost:3000) to view the development placeholder.
+# 4. Type check TypeScript
+npm run typecheck
 
-4. **Run TypeScript type checking:**
-   ```bash
-   npx tsc --noEmit
-   ```
+# 5. Run linter
+npm run lint
 
-5. **Run ESLint:**
-   ```bash
-   npm run lint
-   ```
+# 6. Create production build
+npm run build
+```
 
-6. **Create a production build:**
-   ```bash
-   npm run build
-   ```
+Open [http://localhost:3000](http://localhost:3000) to view the development placeholder.
 
 ---
 
-## 7. Cloudflare Deployment Objective
+## 5. Master Documentation Index
 
-The platform is designed to be deployed to **Cloudflare Workers** using `@opennextjs/cloudflare` via Wrangler, operating entirely within Cloudflare's free-tier limits:
-- **Compute:** Cloudflare Workers (SSR, API routes)
-- **Database:** Cloudflare D1 (Serverless SQLite)
-- **Security:** Cloudflare Access (Zero Trust CMS protection) & Turnstile (Bot defense)
-- **Analytics:** Cloudflare Web Analytics (Privacy-focused tracking)
-- **Static Assets:** Cloudflare Edge Caching
+All technical, architectural, and operational specifications are maintained in `docs/`:
+
+| Directory | Key Documents |
+| :--- | :--- |
+| **Requirements** | [Vision](docs/requirements/PROJECT_VISION.md) • [Functional](docs/requirements/FUNCTIONAL_REQUIREMENTS.md) • [Non-Functional](docs/requirements/NON_FUNCTIONAL_REQUIREMENTS.md) • [Feature Matrix](docs/requirements/FEATURE_MATRIX.md) |
+| **Architecture** | [System](docs/architecture/SYSTEM_ARCHITECTURE.md) • [Tech Stack](docs/architecture/TECH_STACK.md) • [Frontend](docs/architecture/FRONTEND_ARCHITECTURE.md) • [Backend](docs/architecture/BACKEND_ARCHITECTURE.md) • [Database](docs/architecture/DATABASE_OVERVIEW.md) • [Security](docs/architecture/SECURITY_ARCHITECTURE.md) • [ADRs](docs/architecture/ARCHITECTURE_DECISIONS.md) |
+| **Design** | [Design Vision](docs/design/DESIGN_VISION.md) • [Experience Overview](docs/design/EXPERIENCE_OVERVIEW.md) |
+| **Workflows** | [Roadmap](docs/workflows/DEVELOPMENT_ROADMAP.md) • [Workflow](docs/workflows/DEVELOPMENT_WORKFLOW.md) • [Publishing](docs/workflows/CONTENT_PUBLISHING_WORKFLOW.md) • [Testing](docs/workflows/TESTING_STRATEGY.md) • [Skills & MCPs](docs/workflows/SKILLS_AND_MCP_GUIDE.md) • [Progress Tracker](docs/workflows/PROJECT_PROGRESS.md) |
+| **Deployment** | [Cloudflare Strategy](docs/deployment/CLOUDFLARE_STRATEGY.md) • [Free-Tier Constraints](docs/deployment/FREE_TIER_CONSTRAINTS.md) |
+
+Master navigation map: [docs/INDEX.md](docs/INDEX.md).
+
+---
+
+## 6. Core Development Principles
+
+1. **Feature-Based Modular Architecture:** Co-locate domain logic in `src/features/*`.
+2. **Server Components by Default:** Minimize client-side bundle weight.
+3. **Evidence-Backed Verification:** Verify every change with deterministic command output (`typecheck`, `lint`, `build`).
+4. **Single-Task Focus:** Complete one approved roadmap task at a time. Never speculate or skip verification.
+5. **Zero Secret Leakage:** Never commit credentials or expose server keys.
