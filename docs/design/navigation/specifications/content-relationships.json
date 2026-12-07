@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "status": "proposed",
+  "relationshipTypes": ["informed_by","expanded_in","demonstrates","related_project","discusses","derived_from","contextual_link"],
+  "rules": {
+    "explicitEditorialSelection":true,
+    "publishedEndpointsOnly":true,
+    "aiRecommendations":false,
+    "archivedDraftDeletedExcluded":true,
+    "missingRelatedItemsHideModule":true
+  },
+  "records": [{"source":"content id","target":"content id","type":"relationship type","label":"optional display label","order":0}]
+}

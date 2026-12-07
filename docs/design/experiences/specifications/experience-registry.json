@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "Living Portfolio - Experience Theme Registry",
+  "version": "1.0.0",
+  "description": "Declarative theme registry. Per-theme webglPolicy mount/lazyLoad fields are historical Task 1.5 proposals; the authoritative rendering policy is route-scoped per Task 1.9.",
+  "renderingPolicy": {
+    "status": "authoritative proposal from Task 1.9",
+    "scope": "one shared canvas for eligible home and intro routes; explicit independently owned canvases for selected Lab/Journal experiences; no site-wide ambient canvas",
+    "focusTheme": "no decorative WebGL canvas",
+    "reducedMotion": "static or user-invoked rendering; no continuous decorative animation",
+    "note": "Do not interpret legacy per-theme webglPolicy.mounted/lazyLoad fields below as app-wide mount decisions."
+  },
+  "themes": {
+    "obsidian": {
+      "id": "obsidian",
+      "name": "Obsidian",
+      "tagline": "The Boundless Dark Void of Creation",
+      "description": "Cinematic, spatial, deep void slate with illuminated geometric lattices and electric violet accents.",
+      "isDefault": true,
+      "selector": ":root, [data-theme=\"obsidian\"]",
+      "density": "expansive",
+      "navigationVariant": "floating-pill",
+      "colorFoundation": {
+        "bgBaseHex": "#070709",
+        "textPrimaryHex": "#F0F4F8",
+        "accentHex": "#6366F1",
+        "colorSpace": "oklch"
+      },
+      "typography": {
+        "heroFontFamily": "Space Grotesk",
+        "bodyFontFamily": "Inter",
+        "codeFontFamily": "JetBrains Mono"
+      },
+      "webglPolicy": {
+        "mounted": true,
+        "lazyLoad": false,
+        "clearColor": "#070709",
+        "wireColor": "#6366F1",
+        "nodeColor": "#818CF8",
+        "particleColor": "#C7D2FE",
+        "wireWidth": 1.5,
+        "particleCount": 600,
+        "lightAmbient": 0.4,
+        "lightKey": 1.2,
+        "staticFallbackAsset": "/concepts/obsidian/motif-static.svg"
+      },
+      "motionPolicy": {
+        "defaultDurationMs": 250,
+        "easingFunction": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "chapterTransition": "cinematic-glide"
+      },
+      "editorialProfile": {
+        "readingMeasureChars": 65,
+        "bodyLineHeight": 1.70,
+        "primaryFontRole": "serif",
+        "enableDropCaps": true,
+        "quoteBorderStyle": "inset-accent"
+      }
+    },
+    "canvas": {
+      "id": "canvas",
+      "name": "Canvas",
+      "tagline": "The Tactile Architectural Journal",
+      "description": "Warm tactile linen paper, dense printing ink typography, and architectural terracotta accents.",
+      "isDefault": false,
+      "selector": "[data-theme=\"canvas\"]",
+      "density": "editorial",
+      "navigationVariant": "editorial-bar",
+      "colorFoundation": {
+        "bgBaseHex": "#FBF9F5",
+        "textPrimaryHex": "#141312",
+        "accentHex": "#A73A00",
+        "colorSpace": "oklch"
+      },
+      "typography": {
+        "heroFontFamily": "Newsreader",
+        "bodyFontFamily": "Inter",
+        "codeFontFamily": "JetBrains Mono"
+      },
+      "webglPolicy": {
+        "mounted": true,
+        "lazyLoad": false,
+        "clearColor": "#FBF9F5",
+        "wireColor": "#A73A00",
+        "nodeColor": "#C84C0C",
+        "particleColor": "#3E3932",
+        "wireWidth": 1.0,
+        "particleCount": 300,
+        "lightAmbient": 0.8,
+        "lightKey": 1.0,
+        "staticFallbackAsset": "/concepts/canvas/motif-static.svg"
+      },
+      "motionPolicy": {
+        "defaultDurationMs": 220,
+        "easingFunction": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "chapterTransition": "editorial-crossfade"
+      },
+      "editorialProfile": {
+        "readingMeasureChars": 65,
+        "bodyLineHeight": 1.70,
+        "primaryFontRole": "serif",
+        "enableDropCaps": true,
+        "quoteBorderStyle": "warm-paper-line"
+      }
+    },
+    "terminal": {
+      "id": "terminal",
+      "name": "Terminal",
+      "tagline": "The Systems Telemetry Workspace",
+      "description": "Pure black background, phosphor amber and green glow, and high-density monospace telemetry.",
+      "isDefault": false,
+      "selector": "[data-theme=\"terminal\"]",
+      "density": "dense",
+      "navigationVariant": "command-dock",
+      "colorFoundation": {
+        "bgBaseHex": "#000000",
+        "textPrimaryHex": "#F0F0F0",
+        "accentHex": "#F59E0B",
+        "colorSpace": "oklch"
+      },
+      "typography": {
+        "heroFontFamily": "JetBrains Mono",
+        "bodyFontFamily": "JetBrains Mono",
+        "codeFontFamily": "JetBrains Mono"
+      },
+      "webglPolicy": {
+        "mounted": true,
+        "lazyLoad": false,
+        "clearColor": "#000000",
+        "wireColor": "#F59E0B",
+        "nodeColor": "#FBBF24",
+        "particleColor": "#34D399",
+        "wireWidth": 1.0,
+        "particleCount": 400,
+        "lightAmbient": 0.2,
+        "lightKey": 0.8,
+        "staticFallbackAsset": "/concepts/terminal/motif-static.svg"
+      },
+      "motionPolicy": {
+        "defaultDurationMs": 150,
+        "easingFunction": "cubic-bezier(0.2, 0.0, 0.0, 1.0)",
+        "chapterTransition": "instant-snap"
+      },
+      "editorialProfile": {
+        "readingMeasureChars": 75,
+        "bodyLineHeight": 1.60,
+        "primaryFontRole": "mono",
+        "enableDropCaps": false,
+        "quoteBorderStyle": "terminal-ascii"
+      }
+    },
+    "blueprint": {
+      "id": "blueprint",
+      "name": "Blueprint",
+      "tagline": "The Systems Architecture Schematic",
+      "description": "Deep architectural navy, precision drafting cyan gridlines, and engineering yellow accents.",
+      "isDefault": false,
+      "selector": "[data-theme=\"blueprint\"]",
+      "density": "schematic",
+      "navigationVariant": "blueprint-header",
+      "colorFoundation": {
+        "bgBaseHex": "#0A1120",
+        "textPrimaryHex": "#E0F2FE",
+        "accentHex": "#06B6D4",
+        "colorSpace": "oklch"
+      },
+      "typography": {
+        "heroFontFamily": "Space Grotesk",
+        "bodyFontFamily": "Inter",
+        "codeFontFamily": "JetBrains Mono"
+      },
+      "webglPolicy": {
+        "mounted": true,
+        "lazyLoad": false,
+        "clearColor": "#0A1120",
+        "wireColor": "#06B6D4",
+        "nodeColor": "#38BDF8",
+        "particleColor": "#FDE047",
+        "wireWidth": 1.25,
+        "particleCount": 800,
+        "lightAmbient": 0.5,
+        "lightKey": 1.4,
+        "staticFallbackAsset": "/concepts/blueprint/motif-static.svg"
+      },
+      "motionPolicy": {
+        "defaultDurationMs": 280,
+        "easingFunction": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "chapterTransition": "schematic-draw"
+      },
+      "editorialProfile": {
+        "readingMeasureChars": 70,
+        "bodyLineHeight": 1.65,
+        "primaryFontRole": "sans",
+        "enableDropCaps": false,
+        "quoteBorderStyle": "blueprint-bracket"
+      }
+    },
+    "focus": {
+      "id": "focus",
+      "name": "Focus",
+      "tagline": "The Minimalist Professional Record",
+      "description": "Distraction-free high-contrast monochrome, zero WebGL canvas, and maximum reading clarity.",
+      "isDefault": false,
+      "selector": "[data-theme=\"focus\"]",
+      "density": "compact",
+      "navigationVariant": "minimal-linear",
+      "colorFoundation": {
+        "bgBaseHex": "#000000",
+        "textPrimaryHex": "#FFFFFF",
+        "accentHex": "#FFFFFF",
+        "colorSpace": "oklch"
+      },
+      "typography": {
+        "heroFontFamily": "Inter",
+        "bodyFontFamily": "Inter",
+        "codeFontFamily": "JetBrains Mono"
+      },
+      "webglPolicy": {
+        "mounted": false,
+        "lazyLoad": false,
+        "clearColor": "transparent",
+        "wireColor": "transparent",
+        "nodeColor": "transparent",
+        "particleColor": "transparent",
+        "wireWidth": 0,
+        "particleCount": 0,
+        "lightAmbient": 0,
+        "lightKey": 0,
+        "staticFallbackAsset": "/concepts/focus/motif-static.svg"
+      },
+      "motionPolicy": {
+        "defaultDurationMs": 100,
+        "easingFunction": "ease-out",
+        "chapterTransition": "minimal-fade"
+      },
+      "editorialProfile": {
+        "readingMeasureChars": 65,
+        "bodyLineHeight": 1.65,
+        "primaryFontRole": "sans",
+        "enableDropCaps": false,
+        "quoteBorderStyle": "minimal-neutral"
+      }
+    }
+  }
+}

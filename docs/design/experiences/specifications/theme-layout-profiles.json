@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "Living Portfolio - Theme Layout Profiles",
+  "version": "1.0.0",
+  "description": "Layout parameters, container scales, and chapter spatial alignments",
+  "profiles": {
+    "obsidian": {
+      "containerMaxWidth": "1600px",
+      "baseSectionGap": "96px",
+      "pageGutter": "clamp(1.5rem, 4vw, 4rem)",
+      "alignment": "asymmetric-fluid",
+      "headerStyle": "floating-pill",
+      "projectGridCols": { "desktop": 2, "tablet": 1, "mobile": 1 },
+      "cardPadding": "24px",
+      "cardBorderRadius": "6px"
+    },
+    "canvas": {
+      "containerMaxWidth": "1200px",
+      "editorialReadingMeasure": "720px",
+      "baseSectionGap": "64px",
+      "pageGutter": "clamp(1.0rem, 3vw, 3rem)",
+      "alignment": "asymmetric-journalistic",
+      "headerStyle": "editorial-bar",
+      "projectGridCols": { "desktop": 1, "tablet": 1, "mobile": 1 },
+      "cardPadding": "28px",
+      "cardBorderRadius": "4px"
+    },
+    "terminal": {
+      "containerMaxWidth": "1200px",
+      "baseSectionGap": "32px",
+      "pageGutter": "16px",
+      "alignment": "rigid-tabular",
+      "headerStyle": "command-dock",
+      "projectGridCols": { "desktop": 3, "tablet": 2, "mobile": 1 },
+      "cardPadding": "16px",
+      "cardBorderRadius": "0px"
+    },
+    "blueprint": {
+      "containerMaxWidth": "1400px",
+      "baseSectionGap": "48px",
+      "pageGutter": "24px",
+      "alignment": "modular-orthographic",
+      "headerStyle": "blueprint-header",
+      "projectGridCols": { "desktop": 2, "tablet": 2, "mobile": 1 },
+      "cardPadding": "20px",
+      "cardBorderRadius": "2px"
+    },
+    "focus": {
+      "containerMaxWidth": "1000px",
+      "baseSectionGap": "40px",
+      "pageGutter": "clamp(1.0rem, 2.5vw, 2.5rem)",
+      "alignment": "linear-column",
+      "headerStyle": "minimal-linear",
+      "projectGridCols": { "desktop": 1, "tablet": 1, "mobile": 1 },
+      "cardPadding": "20px",
+      "cardBorderRadius": "4px"
+    }
+  }
+}

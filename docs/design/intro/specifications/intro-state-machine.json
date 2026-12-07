@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "status": "documentation-only",
+  "states": [
+    "uninitialized",
+    "checking-preferences",
+    "preparing",
+    "playing",
+    "skipping",
+    "transitioning",
+    "completed",
+    "bypassed",
+    "fallback",
+    "failed"
+  ],
+  "initialState": "uninitialized",
+  "terminalStates": ["completed", "bypassed"],
+  "transitions": [
+    { "from": "uninitialized", "event": "mount-once", "to": "checking-preferences" },
+    { "from": "checking-preferences", "event": "ineligible-visit", "to": "bypassed" },
+    { "from": "checking-preferences", "event": "eligible-first-visit", "to": "preparing" },
+    { "from": "checking-preferences", "event": "preference-read-error", "to": "failed" },
+    { "from": "preparing", "event": "ready-before-deadline", "to": "playing" },
+    { "from": "preparing", "event": "timeout-or-unsupported-graphics", "to": "fallback" },
+    { "from": "preparing", "event": "skip", "to": "skipping" },
+    { "from": "preparing", "event": "navigation-away", "to": "bypassed" },
+    { "from": "playing", "event": "skip-or-escape", "to": "skipping" },
+    { "from": "playing", "event": "timeline-ended", "to": "transitioning" },
+    { "from": "playing", "event": "context-loss-or-scene-error", "to": "fallback" },
+    { "from": "playing", "event": "navigation-away", "to": "bypassed" },
+    { "from": "transitioning", "event": "skip", "to": "skipping" },
+    { "from": "transitioning", "event": "navigation-away", "to": "bypassed" },
+    { "from": "skipping", "event": "content-revealed-and-cleaned", "to": "completed" },
+    { "from": "transitioning", "event": "handoff-finished", "to": "completed" },
+    { "from": "fallback", "event": "static-resolved-or-continue", "to": "completed" },
+    { "from": "fallback", "event": "skip", "to": "skipping" },
+    { "from": "fallback", "event": "navigation-away", "to": "bypassed" },
+    { "from": "failed", "event": "recover-static", "to": "fallback" },
+    { "from": "failed", "event": "render-page-directly", "to": "bypassed" },
+    { "from": "completed", "event": "intentional-replay-on-homepage", "to": "preparing" },
+    { "from": "bypassed", "event": "intentional-replay-on-homepage", "to": "preparing" }
+  ]
+}

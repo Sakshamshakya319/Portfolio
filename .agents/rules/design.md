@@ -12,6 +12,6 @@
    - Styling must be driven dynamically by CSS custom properties under `[data-theme="..."]`.
 3. **Accessibility & Reduced Motion:**
    - Strictly respect `@media (prefers-reduced-motion: reduce)`. All GSAP camera animations, 3D particle transitions, and scroll choreography must immediately bypass to instant state on request.
-   - Maintain a minimum contrast ratio of 4.5:1 across all five themes for body text.
+   - WCAG 2.2 AA is the target. Verify 4.5:1 body text contrast on rendered theme surfaces; design documents alone do not establish conformance.
 4. **Creative Reference Policy:**
    - Tools like **Stitch** and **21st** may be used for layout inspiration and micro-interaction exploration, but wholesale copy-pasting of generic components is strictly forbidden.

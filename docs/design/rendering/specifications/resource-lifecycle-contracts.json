@@ -1,0 +1,13 @@
+{
+  "title": "Documentation-only rendering resource lifecycle",
+  "status": "proposed",
+  "notes": "Reference contract, not executable implementation.",
+  "resources": [
+    { "kind": "r3f-managed-object", "creator": "declarative-scene", "release": "R3F-owner-unmount" },
+    { "kind": "manual-geometry-material-texture", "creator": "scene-controller", "release": "explicit-dispose-on-owner-release" },
+    { "kind": "shared-immutable-asset", "creator": "bounded-cache", "release": "reference-count-zero-then-dispose" },
+    { "kind": "raf-listener-observer-timeline", "creator": "client-owner", "release": "cancel-revert-unsubscribe-disconnect" },
+    { "kind": "webgl-context", "creator": "canvas-owner", "release": "renderer-teardown-or-context-loss" }
+  ],
+  "invariants": ["no-per-frame-allocation", "no-double-dispose", "bounded-shared-cache", "strict-mode-safe-setup-cleanup", "static-fallback-survives-gpu-failure"]
+}

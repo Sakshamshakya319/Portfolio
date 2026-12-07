@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "Living Portfolio - Motion Tokens",
+  "version": "1.0.0",
+  "description": "Durations, easing functions, spring physics, and reduced motion tokens",
+  "durations": {
+    "instant": { "value": "0ms", "ms": 0, "variable": "--duration-instant" },
+    "micro": { "value": "100ms", "ms": 100, "variable": "--duration-micro" },
+    "fast": { "value": "150ms", "ms": 150, "variable": "--duration-fast" },
+    "standard": { "value": "250ms", "ms": 250, "variable": "--duration-standard" },
+    "deliberate": { "value": "400ms", "ms": 400, "variable": "--duration-deliberate" },
+    "cinematic": { "value": "650ms", "ms": 650, "variable": "--duration-cinematic" },
+    "ambient": { "value": "3000ms", "ms": 3000, "variable": "--duration-ambient" }
+  },
+  "easings": {
+    "standard": {
+      "cubicBezier": "cubic-bezier(0.2, 0.0, 0.0, 1.0)",
+      "variable": "--ease-standard",
+      "intent": "Standard component arrival"
+    },
+    "outSmooth": {
+      "cubicBezier": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "variable": "--ease-out-smooth",
+      "intent": "Natural physical decelerating rest"
+    },
+    "inOutCinematic": {
+      "cubicBezier": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "variable": "--ease-in-out-cinematic",
+      "intent": "Symmetrical camera and chapter transitions"
+    },
+    "elastic": {
+      "cubicBezier": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "variable": "--ease-elastic",
+      "intent": "Subtle badge pop"
+    }
+  },
+  "springPhysics": {
+    "gentle": {
+      "type": "spring",
+      "stiffness": 380,
+      "damping": 30,
+      "mass": 1.0,
+      "usage": "Modal dialogs and dropdown menus"
+    },
+    "snappy": {
+      "type": "spring",
+      "stiffness": 500,
+      "damping": 35,
+      "mass": 0.8,
+      "usage": "Buttons, toggles, chips"
+    },
+    "cinematic": {
+      "type": "spring",
+      "stiffness": 80,
+      "damping": 20,
+      "mass": 1.2,
+      "usage": "WebGL camera orbit target and smooth cursor follow"
+    }
+  },
+  "reducedMotion": {
+    "mediaQuery": "@media (prefers-reduced-motion: reduce)",
+    "durationOverride": "0ms",
+    "springMode": "instant"
+  }
+}

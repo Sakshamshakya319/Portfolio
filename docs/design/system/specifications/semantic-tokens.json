@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "Living Portfolio - Semantic Tokens",
+  "version": "1.0.0",
+  "description": "Layer 2 Contextual semantic token definitions for Living Portfolio",
+  "semanticTokens": {
+    "surfaces": {
+      "base": { "role": "Deep void foundation", "variable": "--color-bg-base" },
+      "surface": { "role": "Card and container surface", "variable": "--color-bg-surface" },
+      "elevated": { "role": "Popovers, dialogs, cmdk modal", "variable": "--color-bg-elevated" },
+      "sunken": { "role": "Inset code blocks and telemetry wells", "variable": "--color-bg-sunken" },
+      "overlay": { "role": "Modal backdrop scrim", "variable": "--color-bg-overlay" }
+    },
+    "typography": {
+      "primary": { "role": "High-emphasis display and titles", "variable": "--color-text-primary" },
+      "secondary": { "role": "Editorial body and card descriptions", "variable": "--color-text-secondary" },
+      "tertiary": { "role": "Supporting metadata and dates", "variable": "--color-text-tertiary" },
+      "muted": { "role": "Inactive captions and code line numbers", "variable": "--color-text-muted" },
+      "inverse": { "role": "High-contrast text on solid accent pills", "variable": "--color-text-inverse" }
+    },
+    "borders": {
+      "subtle": { "role": "1px hairline structural divider", "variable": "--color-border-subtle" },
+      "default": { "role": "Standard interactive boundary", "variable": "--color-border-default" },
+      "strong": { "role": "Active control and input border", "variable": "--color-border-strong" },
+      "focus": { "role": "WCAG 2.2 compliant keyboard focus ring", "variable": "--color-border-focus" }
+    },
+    "actions": {
+      "primary": { "role": "Primary brand call-to-action", "variable": "--color-accent-primary" },
+      "hover": { "role": "Action hover state", "variable": "--color-accent-hover" },
+      "active": { "role": "Action pressed state", "variable": "--color-accent-active" },
+      "muted": { "role": "Subtle accent pill and badge background", "variable": "--color-accent-muted" }
+    },
+    "status": {
+      "info": { "role": "Informational badges and alerts", "variable": "--color-status-info" },
+      "success": { "role": "Passing build and verified status", "variable": "--color-status-success" },
+      "warning": { "role": "System warning and cautions", "variable": "--color-status-warning" },
+      "danger": { "role": "Critical errors and failed tests", "variable": "--color-status-danger" }
+    },
+    "containers": {
+      "cinematic": { "maxWidth": "1600px", "variable": "--container-cinematic" },
+      "cms": { "maxWidth": "1400px", "variable": "--container-cms" },
+      "standard": { "maxWidth": "1200px", "variable": "--container-standard" },
+      "caseStudy": { "maxWidth": "1000px", "variable": "--container-case-study" },
+      "editorial": { "maxWidth": "720px", "variable": "--container-editorial" }
+    }
+  }
+}

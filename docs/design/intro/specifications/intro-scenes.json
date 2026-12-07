@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "status": "documentation-only",
+  "sequence": ["imagine", "explore", "build", "evolve", "always-building"],
+  "scenes": [
+    {
+      "id": "origin",
+      "startMs": 0,
+      "endMs": 350,
+      "purpose": "Establish one point of possibility",
+      "primaryText": null,
+      "supportingText": null,
+      "geometry": "single-origin-point",
+      "camera": "static",
+      "fallback": "svg-origin-point",
+      "reducedMotion": "still-point-or-direct-content"
+    },
+    {
+      "id": "imagine",
+      "startMs": 350,
+      "endMs": 1150,
+      "purpose": "A creation begins as a thought",
+      "primaryText": "Imagine.",
+      "supportingText": "Everything begins with a thought.",
+      "geometry": "origin-with-sparse-marks",
+      "camera": "static",
+      "fallback": "svg-sparse-origin",
+      "reducedMotion": "static-final-composition"
+    },
+    {
+      "id": "explore",
+      "startMs": 1150,
+      "endMs": 1950,
+      "purpose": "Curiosity forms relationships",
+      "primaryText": "Explore.",
+      "supportingText": "Curiosity connects possibilities.",
+      "geometry": "coordinate-nodes-and-links",
+      "camera": "subtle-parallax",
+      "fallback": "svg-connected-nodes",
+      "reducedMotion": "static-connected-diagram"
+    },
+    {
+      "id": "build",
+      "startMs": 1950,
+      "endMs": 2900,
+      "purpose": "Relationships become a system",
+      "primaryText": "Build.",
+      "supportingText": "Ideas become something real.",
+      "geometry": "progressively-revealed-fixed-lattice",
+      "camera": "small-approach",
+      "fallback": "svg-complete-lattice",
+      "reducedMotion": "static-complete-lattice"
+    },
+    {
+      "id": "evolve",
+      "startMs": 2900,
+      "endMs": 3750,
+      "purpose": "Creation continues to change",
+      "primaryText": "Evolve.",
+      "supportingText": "Creation is never truly finished.",
+      "geometry": "stable-lattice-with-material-and-light-change",
+      "camera": "small-orbit-then-settle",
+      "fallback": "svg-line-and-surface-variants",
+      "reducedMotion": "static-final-lattice"
+    },
+    {
+      "id": "always-building",
+      "startMs": 3750,
+      "endMs": 4150,
+      "purpose": "Resolve to a continuing identity",
+      "primaryText": "Always Building.",
+      "supportingText": "A living archive of engineering, creativity and curiosity.",
+      "geometry": "stable-signature-lattice",
+      "camera": "align-to-homepage-anchor",
+      "fallback": "svg-static-signature",
+      "reducedMotion": "direct-homepage-with-static-mark"
+    },
+    {
+      "id": "homepage-reveal",
+      "startMs": 4150,
+      "endMs": 4500,
+      "purpose": "Make the homepage fully available",
+      "primaryText": null,
+      "supportingText": null,
+      "geometry": "reuse-owned-scene-or-dispose",
+      "camera": "none-after-handoff",
+      "fallback": "direct-content",
+      "reducedMotion": "direct-content"
+    }
+  ]
+}

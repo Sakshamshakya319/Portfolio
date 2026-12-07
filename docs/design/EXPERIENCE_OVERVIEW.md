@@ -16,13 +16,16 @@ The Living Portfolio integrates two primary creative interaction vectors:
 
 ## 2. "From Thought to Creation" Signature Experience
 
+The detailed Task 1.6 behavior, storyboard, timeline, persistence, accessibility, fallback and implementation contracts live in [`intro/`](intro/INTRODUCTION_VISION.md). The introduction is a documentation-only design at this stage; no runtime sequence is implemented.
+
 ```mermaid
 stateDiagram-v2
     [*] --> CheckVisit: Visitor Lands on Homepage
     CheckVisit --> DirectVisit: Direct link / Deep link / Repeated visit
     CheckVisit --> ReducedMotionCheck: First visit to Root '/'
-    ReducedMotionCheck --> InstantFallback: prefers-reduced-motion active
-    ReducedMotionCheck --> Stage1_Imagine: Motion allowed
+    ReducedMotionCheck --> InstantFallback: prefers-reduced-motion or Focus theme
+    ReducedMotionCheck --> Stage1_Imagine: Motion allowed and graphics ready
+    ReducedMotionCheck --> InstantFallback: Graphics not ready by 350ms
     
     Stage1_Imagine --> Stage2_Explore: Particle coalescence
     Stage2_Explore --> Stage3_Build: Wireframe & geometry synthesis
@@ -34,22 +37,20 @@ stateDiagram-v2
     Stage2_Explore --> PortfolioActive: Skip Triggered (Anytime)
     Stage3_Build --> PortfolioActive: Skip Triggered (Anytime)
     Stage4_Evolve --> PortfolioActive: Skip Triggered (Anytime)
+    Stage5_AlwaysBuilding --> PortfolioActive: Skip Triggered (Anytime)
     
     DirectVisit --> PortfolioActive
     InstantFallback --> PortfolioActive
 ```
 
 ### 2.1. Sequence Storyboard Breakdown
-1. **Stage 1 — Imagine:** Subtle point-light in dark void. Floating dust particles respond to cursor movements, symbolizing raw conceptual ideas.
-2. **Stage 2 — Explore:** Particles align into dynamic vector coordinate grids and structural schematics, representing architectural deconstruction and planning.
-3. **Stage 3 — Build:** Wireframes assemble into geometric forms with simulated code streams and shader compilation flashes, representing actual software development.
-4. **Stage 4 — Evolve:** Mathematical procedural textures refine and smooth the models; real-time lighting calculations represent optimization and benchmarking.
-5. **Stage 5 — Always Building:** The 3D scene resolves into the primary brand mark, dissolving smoothly into the interactive portfolio header as page content animates into place.
+The five narrative beats are **Imagine → Explore → Build → Evolve → Always Building**. A solitary point becomes a sparse coordinate network, a fixed-topology lattice, and a refined but stable signature mark. The approved design avoids cursor-dependent interaction, simulated code streams, and required shader effects. The proposed enhanced sequence targets 4.5 seconds with a 5-second hard maximum; it switches to a static treatment if graphics are not ready within 350 ms. See [`intro/CINEMATIC_STORYBOARD.md`](intro/CINEMATIC_STORYBOARD.md) and [`intro/MASTER_ANIMATION_TIMELINE.md`](intro/MASTER_ANIMATION_TIMELINE.md).
 
 ### 2.2. Visitor Control and Ergonomics
-- **Persistence Mechanism:** A client cookie or `localStorage` key (`lp_intro_seen=true`) records completed views. Subsequent visits automatically skip the intro.
-- **Bypass Guarantees:** Landing directly on `/work/*`, `/blog/*`, `/lab/*`, `/about`, or `/resume` completely suppresses the intro sequence.
-- **Replay Capability:** A "Replay Experience" action is permanently available in the site footer and Command Palette (`Cmd+K`).
+- **Persistence Mechanism:** A minimal, versioned local preference records the last intro version completed or intentionally skipped. Theme remains separately owned by the Task 1.5 theme preference. Storage failure never blocks content.
+- **Bypass Guarantees:** Only an eligible first visit to `/` can auto-play. Returning visits, deep links, administrative routes, reduced-motion preference, and Focus theme bypass it. Deep links preserve their requested URL.
+- **Replay Capability:** The design proposes “Replay introduction” in Experience settings and the Universal Command Palette. It preserves theme and application state and never silently redirects visitors from another route.
+- **Access and fallback:** Skip is visible before graphics preparation; static SVG/CSS and direct content are available when WebGL is unavailable or slow.
 
 ---
 
@@ -72,6 +73,8 @@ flowchart TD
 ---
 
 ## 4. Device Tiering & Fallback Architecture
+
+> **Responsive extension:** Task 1.8 separates viewport, input, accessibility preferences, graphics capability, and network into independent inputs. Its policy supersedes any implication here that device class or viewport alone determines graphics tier. See [Device and Capability Policy](responsive/DEVICE_CAPABILITY_POLICY.md) and [Introduction Responsive Strategy](responsive/INTRO_RESPONSIVE_STRATEGY.md).
 
 To ensure fluid performance across all hardware:
 

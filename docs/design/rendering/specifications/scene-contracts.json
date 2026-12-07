@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Documentation-only rendering scene contracts",
+  "status": "proposed",
+  "notes": "Reference model only; not imported by production code.",
+  "scenes": [
+    { "id": "shared-home-intro", "owner": "public-home-scene-host", "routes": ["/"], "activation": "eligible-home-visit", "canvasPolicy": "single-shared", "fallback": "static-lattice-or-content-only", "themes": ["obsidian", "canvas", "terminal", "blueprint"], "focusMode": "no-decorative-webgl" },
+    { "id": "lab-experiment", "owner": "selected-experiment", "routes": ["/lab/*"], "activation": "explicit-open", "canvasPolicy": "isolated-on-demand", "fallback": "experiment-description", "themes": ["all"], "focusMode": "static-only" },
+    { "id": "journal-embed", "owner": "approved-content-embed", "routes": ["/journal/*"], "activation": "explicit-or-bounded-near-view", "canvasPolicy": "local-on-demand", "fallback": "text-equivalent", "themes": ["all"], "focusMode": "static-only" }
+  ]
+}

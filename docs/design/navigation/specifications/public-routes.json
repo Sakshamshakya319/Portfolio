@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "status": "proposed",
+  "routes": [
+    {"path":"/","id":"home","phase":7,"indexable":true},
+    {"path":"/about","id":"about","phase":7,"indexable":true},
+    {"path":"/work","id":"work-index","phase":10,"indexable":true},
+    {"path":"/work/[slug]","id":"project-detail","phase":10,"indexable":true},
+    {"path":"/blog","id":"journal-index","phase":11,"indexable":true},
+    {"path":"/blog/[slug]","id":"journal-entry","phase":11,"indexable":true},
+    {"path":"/lab","id":"lab-index","phase":12,"indexable":true},
+    {"path":"/lab/[slug]","id":"lab-detail","phase":12,"indexable":true},
+    {"path":"/now","id":"now","phase":12,"indexable":true},
+    {"path":"/changelog","id":"changelog","phase":12,"indexable":true},
+    {"path":"/uses","id":"uses","phase":7,"indexable":true},
+    {"path":"/guestbook","id":"guestbook","phase":12,"indexable":true},
+    {"path":"/contact","id":"contact","phase":6,"indexable":true},
+    {"path":"/resume","id":"resume","phase":7,"indexable":true},
+    {"path":"/settings","id":"settings","phase":5,"indexable":false},
+    {"path":"/search","id":"search","phase":13,"indexable":false,"query":{"q":"published content query"}},
+    {"path":"/feed.xml","id":"feed","phase":11,"indexable":false},
+    {"path":"/sitemap.xml","id":"sitemap","phase":13,"indexable":false},
+    {"path":"/robots.txt","id":"robots","phase":13,"indexable":false}
+  ]
+}

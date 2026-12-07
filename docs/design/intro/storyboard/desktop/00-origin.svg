@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Origin point — conceptual frame</title><desc id="desc">One softly illuminated point sits in a broad field of negative space. Concept only, not a production screenshot.</desc>
+  <rect width="1200" height="700" fill="#070709"/><path d="M0 350H1200M600 0V700" stroke="#202531" stroke-width="1" opacity=".35"/><circle cx="600" cy="350" r="48" fill="none" stroke="#6366f1" opacity=".12"/><circle cx="600" cy="350" r="20" fill="none" stroke="#818cf8" opacity=".3"/><circle cx="600" cy="350" r="5" fill="#e0e7ff"/><circle cx="600" cy="350" r="2" fill="#fff"/>
+  <text x="48" y="54" fill="#f0f4f8" font-family="Arial,sans-serif" font-size="18">00 / ORIGIN</text><text x="48" y="680" fill="#737b89" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">CONCEPT · NOT PRODUCTION ART</text>
+</svg>

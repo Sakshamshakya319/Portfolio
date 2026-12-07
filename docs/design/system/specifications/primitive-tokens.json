@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "Living Portfolio - Primitive Tokens",
+  "version": "1.0.0",
+  "description": "Layer 1 Invariant primitive design tokens for Living Portfolio - Always Building",
+  "color": {
+    "slate": {
+      "950": { "oklch": "oklch(0.12 0.015 260)", "hex": "#070709", "rgb": "7, 7, 9" },
+      "900": { "oklch": "oklch(0.16 0.018 260)", "hex": "#0d1117", "rgb": "13, 17, 23" },
+      "800": { "oklch": "oklch(0.22 0.022 260)", "hex": "#161b22", "rgb": "22, 27, 34" },
+      "700": { "oklch": "oklch(0.30 0.025 260)", "hex": "#21262d", "rgb": "33, 38, 45" },
+      "600": { "oklch": "oklch(0.42 0.028 260)", "hex": "#30363d", "rgb": "48, 54, 61" },
+      "500": { "oklch": "oklch(0.55 0.025 260)", "hex": "#6e7681", "rgb": "110, 118, 129" },
+      "400": { "oklch": "oklch(0.70 0.020 260)", "hex": "#8b949e", "rgb": "139, 148, 158" },
+      "300": { "oklch": "oklch(0.80 0.015 260)", "hex": "#b1bac4", "rgb": "177, 186, 196" },
+      "200": { "oklch": "oklch(0.90 0.010 260)", "hex": "#c9d1d9", "rgb": "201, 209, 217" },
+      "50":  { "oklch": "oklch(0.97 0.005 260)", "hex": "#f0f6fc", "rgb": "240, 246, 252" }
+    },
+    "linen": {
+      "50":  { "oklch": "oklch(0.985 0.008 75)", "hex": "#FBF9F5", "rgb": "251, 249, 245" },
+      "100": { "oklch": "oklch(0.960 0.012 75)", "hex": "#F3EFE6", "rgb": "243, 239, 230" },
+      "200": { "oklch": "oklch(0.910 0.016 75)", "hex": "#E5DEC9", "rgb": "229, 222, 201" },
+      "300": { "oklch": "oklch(0.820 0.020 75)", "hex": "#C8BFA5", "rgb": "200, 191, 165" },
+      "700": { "oklch": "oklch(0.380 0.020 75)", "hex": "#4F493D", "rgb": "79, 73, 61" },
+      "900": { "oklch": "oklch(0.180 0.015 75)", "hex": "#1D1B16", "rgb": "29, 27, 22" },
+      "950": { "oklch": "oklch(0.140 0.010 75)", "hex": "#141312", "rgb": "20, 19, 18" }
+    },
+    "violet": {
+      "500": { "oklch": "oklch(0.62 0.22 270)", "hex": "#6366f1", "rgb": "99, 102, 241" },
+      "400": { "oklch": "oklch(0.68 0.24 270)", "hex": "#818cf8", "rgb": "129, 140, 248" },
+      "600": { "oklch": "oklch(0.55 0.22 270)", "hex": "#4f46e5", "rgb": "79, 70, 229" }
+    },
+    "terracotta": {
+      "500": { "oklch": "oklch(0.48 0.16 35)", "hex": "#a73a00", "rgb": "167, 58, 0" },
+      "400": { "oklch": "oklch(0.55 0.18 35)", "hex": "#c84c0c", "rgb": "200, 76, 12" },
+      "600": { "oklch": "oklch(0.42 0.18 35)", "hex": "#8c2e00", "rgb": "140, 46, 0" }
+    },
+    "amber": {
+      "500": { "oklch": "oklch(0.75 0.18 65)", "hex": "#F59E0B", "rgb": "245, 158, 11" },
+      "400": { "oklch": "oklch(0.82 0.16 65)", "hex": "#FCD34D", "rgb": "252, 211, 77" }
+    },
+    "green": {
+      "500": { "oklch": "oklch(0.72 0.18 145)", "hex": "#10B981", "rgb": "16, 185, 129" },
+      "400": { "oklch": "oklch(0.78 0.18 145)", "hex": "#34D399", "rgb": "52, 211, 153" }
+    },
+    "cyan": {
+      "500": { "oklch": "oklch(0.72 0.16 210)", "hex": "#06B6D4", "rgb": "6, 182, 212" },
+      "400": { "oklch": "oklch(0.80 0.14 210)", "hex": "#22D3EE", "rgb": "34, 211, 238" }
+    },
+    "yellow": {
+      "500": { "oklch": "oklch(0.76 0.18 95)", "hex": "#EAB308", "rgb": "234, 179, 8" },
+      "400": { "oklch": "oklch(0.85 0.18 95)", "hex": "#FDE047", "rgb": "253, 224, 71" }
+    },
+    "ruby": {
+      "500": { "oklch": "oklch(0.65 0.22 25)", "hex": "#ef4444", "rgb": "239, 68, 68" }
+    }
+  },
+  "spacing": {
+    "0": "0px",
+    "0-5": "2px",
+    "1": "4px",
+    "2": "8px",
+    "3": "12px",
+    "4": "16px",
+    "5": "20px",
+    "6": "24px",
+    "8": "32px",
+    "10": "40px",
+    "12": "48px",
+    "16": "64px",
+    "20": "80px",
+    "24": "96px",
+    "32": "128px"
+  },
+  "radius": {
+    "none": "0px",
+    "xs": "2px",
+    "sm": "4px",
+    "md": "6px",
+    "lg": "8px",
+    "xl": "12px",
+    "pill": "9999px"
+  },
+  "duration": {
+    "instant": "0ms",
+    "micro": "100ms",
+    "fast": "150ms",
+    "standard": "250ms",
+    "deliberate": "400ms",
+    "cinematic": "650ms",
+    "ambient": "3000ms"
+  },
+  "ease": {
+    "standard": "cubic-bezier(0.2, 0.0, 0.0, 1.0)",
+    "outSmooth": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "inOutCinematic": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "elastic": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+  }
+}

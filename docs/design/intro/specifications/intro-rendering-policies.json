@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "documentation-only",
+  "readinessDeadlineMs": 350,
+  "durationTargetMs": 4500,
+  "durationHardMaximumMs": 5000,
+  "tiers": [
+    { "id": "A", "name": "enhanced", "conditions": ["webgl-supported", "motion-allowed", "not-focus-theme", "ready-before-deadline"], "proposedParticleCeiling": 400, "proposedDprCap": 2, "postProcessing": "avoid-or-minimal" },
+    { "id": "B", "name": "lightweight", "conditions": ["mobile-or-constrained-capability", "motion-allowed", "not-focus-theme"], "proposedParticleCeiling": 200, "proposedDprCap": 1.5, "postProcessing": "none" },
+    { "id": "C", "name": "static", "conditions": ["reduced-motion", "focus-theme", "unsupported-webgl", "timeout", "context-loss", "scene-error"], "proposedParticleCeiling": 0, "proposedDprCap": null, "postProcessing": "none" }
+  ],
+  "globalPolicies": {
+    "contentBlocksOnGraphics": false,
+    "skipAvailableDuringPreparation": true,
+    "d1VisitorPreferenceReads": false,
+    "externalRenderingApis": false,
+    "promiseSpecificFrameRate": false
+  }
+}

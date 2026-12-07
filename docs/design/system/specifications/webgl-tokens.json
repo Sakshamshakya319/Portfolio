@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "Living Portfolio - WebGL Tokens",
+  "version": "1.0.0",
+  "description": "3D scene parameters, lattice geometry tokens, and uniform bridge contracts",
+  "parameters": {
+    "polyhedralLattice": {
+      "baseGeometry": "IcosahedronGeometry",
+      "subdivisions": 2,
+      "radius": 4.5,
+      "rotationSpeedX": 0.0008,
+      "rotationSpeedY": 0.0012,
+      "lerpFactor": 8.0
+    },
+    "particles": {
+      "size": 0.035,
+      "spread": 12.0,
+      "driftSpeed": 0.0004
+    }
+  },
+  "themeUniforms": {
+    "obsidian": {
+      "uBgColor": "#070709",
+      "uLatticeColor": "#6366f1",
+      "uNodeColor": "#818cf8",
+      "uParticleColor": "#c7d2fe",
+      "uWireWidth": 1.5,
+      "uOpacity": 0.85,
+      "particleCount": 600,
+      "lightAmbient": 0.4,
+      "lightKey": 1.2
+    },
+    "canvas": {
+      "uBgColor": "#FBF9F5",
+      "uLatticeColor": "#a73a00",
+      "uNodeColor": "#c84c0c",
+      "uParticleColor": "#3E3932",
+      "uWireWidth": 1.0,
+      "uOpacity": 0.70,
+      "particleCount": 300,
+      "lightAmbient": 0.8,
+      "lightKey": 1.0
+    },
+    "terminal": {
+      "uBgColor": "#000000",
+      "uLatticeColor": "#F59E0B",
+      "uNodeColor": "#FBBF24",
+      "uParticleColor": "#34D399",
+      "uWireWidth": 1.0,
+      "uOpacity": 0.95,
+      "particleCount": 400,
+      "lightAmbient": 0.2,
+      "lightKey": 0.8
+    },
+    "blueprint": {
+      "uBgColor": "#0A1120",
+      "uLatticeColor": "#06B6D4",
+      "uNodeColor": "#38BDF8",
+      "uParticleColor": "#FDE047",
+      "uWireWidth": 1.25,
+      "uOpacity": 0.90,
+      "particleCount": 800,
+      "lightAmbient": 0.5,
+      "lightKey": 1.4
+    },
+    "focus": {
+      "uBgColor": "transparent",
+      "uLatticeColor": "transparent",
+      "uNodeColor": "transparent",
+      "uParticleColor": "transparent",
+      "uWireWidth": 0,
+      "uOpacity": 0,
+      "particleCount": 0,
+      "lightAmbient": 0,
+      "lightKey": 0,
+      "status": "unmounted"
+    }
+  }
+}

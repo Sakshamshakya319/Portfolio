@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "status": "proposed-documentation-only",
+  "breakpointsSource": "../../system/specifications/layout-tokens.json",
+  "grids": {"mobile":4,"tablet":8,"desktop":12,"ultrawide":"12 columns with capped content and expanded negative space"},
+  "containers": {"cinematic":1600,"cms":1400,"standard":1200,"caseStudy":1000,"editorial":720},
+  "profiles": [
+    {"id":"page","viewport":"fluid page gutters; content max from named container","overflow":"no page-level horizontal overflow"},
+    {"id":"card","query":"container size when card is embedded","overflow":"text wraps; media aspect ratio reserved"},
+    {"id":"article","container":"editorial","overflow":"local code/table/diagram only with accessible alternative"},
+    {"id":"cms","container":"cms","overflow":"mobile lists or bounded table plus labeled alternative"},
+    {"id":"hero","container":"cinematic","viewportUnits":["svh","dvh","lvh"],"overflow":"content may extend vertically; never clipped"}
+  ]
+}

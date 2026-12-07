@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "Living Portfolio - Theme Rendering Policies",
+  "version": "1.0.0",
+  "description": "Rendering policy matrix for WebGL, CSS transitions, and hardware tiering",
+  "hardwareTiering": {
+    "tier1High": {
+      "dprMax": 2.0,
+      "particleScale": 1.0,
+      "enablePostProcessing": true,
+      "enableBloom": true,
+      "canvasMounted": true
+    },
+    "tier2Constrained": {
+      "dprMax": 1.5,
+      "particleScale": 0.5,
+      "enablePostProcessing": false,
+      "enableBloom": false,
+      "canvasMounted": true
+    },
+    "tier3Static": {
+      "dprMax": 1.0,
+      "particleScale": 0.0,
+      "enablePostProcessing": false,
+      "enableBloom": false,
+      "canvasMounted": false,
+      "fallbackMode": "static-svg"
+    }
+  },
+  "motionPolicies": {
+    "enhanced": {
+      "allowParallax": true,
+      "allowContinuousRotation": true,
+      "cameraInterpolation": "lerp-smooth",
+      "cssDurationFactor": 1.0
+    },
+    "reducedMotion": {
+      "allowParallax": false,
+      "allowContinuousRotation": false,
+      "cameraInterpolation": "instant-snap",
+      "cssDurationFactor": 0.0,
+      "rotationVelocity": 0.0
+    }
+  },
+  "themeOverrides": {
+    "focus": {
+      "canvasMounted": false,
+      "allowParallax": false,
+      "allowContinuousRotation": false,
+      "gpuOverheadPercent": 0.0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "status": "documentation-only",
+  "sharedNarrative": ["imagine", "explore", "build", "evolve", "always-building"],
+  "profiles": [
+    { "id": "obsidian", "field": "deep-void", "motif": "illuminated-sculptural-lattice", "displayRole": "space-grotesk", "accent": "electric-indigo", "fallback": "indigo-silver-static-lattice", "webgl": true },
+    { "id": "canvas", "field": "warm-editorial", "motif": "fine-printed-drafting-lines", "displayRole": "newsreader-with-inter-support", "accent": "architectural-terracotta", "fallback": "printed-static-lattice", "webgl": true },
+    { "id": "terminal", "field": "black-console", "motif": "coordinate-nodes-and-edges", "displayRole": "jetbrains-mono-for-annotations", "accent": "amber-or-green", "fallback": "sparse-static-coordinate-lattice", "webgl": true },
+    { "id": "blueprint", "field": "drafting-navy", "motif": "precision-wireframe-with-grid", "displayRole": "space-grotesk-and-jetbrains-mono-annotations", "accent": "cyan-and-engineering-yellow", "fallback": "static-cad-schematic", "webgl": true },
+    { "id": "focus", "field": "high-contrast-minimal", "motif": "optional-static-lattice", "displayRole": "inter-first", "accent": "neutral", "fallback": "direct-homepage", "webgl": false }
+  ],
+  "reducedMotion": "preserve-selected-theme-and-show-static-or-direct-content"
+}

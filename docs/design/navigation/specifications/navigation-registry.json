@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "status": "proposed",
+  "themes": ["Obsidian", "Canvas", "Terminal", "Blueprint", "Focus"],
+  "primary": [
+    {"label":"Work","href":"/work","group":"primary"},
+    {"label":"Journal","href":"/blog","group":"primary"},
+    {"label":"Lab","href":"/lab","group":"primary"},
+    {"label":"About","href":"/about","group":"primary"}
+  ],
+  "utility": [
+    {"label":"Search","action":"open-search"},
+    {"label":"Theme","action":"open-theme-selector"},
+    {"label":"Résumé","href":"/resume","group":"utility"},
+    {"label":"Contact","href":"/contact","group":"utility"}
+  ],
+  "rules": {"themeChangesPresentationOnly":true,"adminExcluded":true,"mobileBottomNavigation":false}
+}

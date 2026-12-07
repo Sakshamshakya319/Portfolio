@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "status": "proposed-documentation-only",
+  "dimensions": ["viewport","input","accessibility-preference","graphics","network"],
+  "tiers": [
+    {"id":"A","name":"enhanced","entry":"WebGL feature-detected and runtime healthy","policy":"bounded DPR, full signature motif, optional effects","fallback":"B or C on failure/health signal"},
+    {"id":"B","name":"lightweight","entry":"constrained/unstable graphics or explicit low-data mode","policy":"simpler geometry, fewer particles/effects, bounded DPR","fallback":"C"},
+    {"id":"C","name":"static","entry":"unsupported/lost WebGL, Focus, static preference, or reduced-motion policy","policy":"SVG/CSS/image and equivalent information; no decorative canvas","fallback":"core content remains available"}
+  ],
+  "constraints": {"viewportDoesNotSelectTier":true,"themeIndependent":true,"hardwareFingerprinting":false,"persistDetailedDeviceProfile":false,"databaseRequestOnResize":false}
+}

@@ -1,8 +1,8 @@
 # Security Architecture & Threat Model — Living Portfolio
 
-> **Status:** Approved Baseline  
-> **Model:** Defense-in-Depth & Zero Trust  
-> **Compliance:** OWASP Top 10 (2021) & OWASP API Security Top 10 (2023)  
+> **Status:** Target security architecture; no controls described here are implemented yet
+> **Model:** Defense-in-Depth & Zero Trust
+> **Compliance:** OWASP Top 10 (2021) & OWASP API Security Top 10 (2023)
 > **Related Document:** [Backend Architecture](./BACKEND_ARCHITECTURE.md)
 
 ---
@@ -14,7 +14,7 @@ The Living Portfolio enforces security at both the edge network layer and the ap
 ```mermaid
 flowchart TD
     User["Public Request to /admin/*"] --> CFEdge["Cloudflare Edge Network"]
-    
+
     subgraph ZeroTrust["Layer 1: Network Boundary (Cloudflare Access)"]
         CFEdge --> AccessPolicy{"Identity Verification Policy"}
         AccessPolicy -->|Unauthenticated| IdPLogin["Redirect to GitHub / Google SSO"]
@@ -41,7 +41,7 @@ Administrative functionality is never secured simply by omitting links in the UI
 | Threat Vector | Potential Vulnerability | Mitigation Strategy |
 | :--- | :--- | :--- |
 | **Broken Object Level Auth (BOLA/IDOR)** | Admin editing arbitrary resources by mutating IDs | All administrative mutations require authenticated admin session context; resource ownership is validated on the server. |
-| **Cross-Site Scripting (XSS)** | Malicious scripts embedded in blog content or guestbook | 1. Content Security Policy (CSP) blocking unauthorized scripts.<br>2. Blog bodies stored as structured AST (Tiptap JSON) and rendered via typed React components, not raw `dangerouslySetInnerHTML`.<br>3. Guestbook strings sanitized and HTML-encoded. |
+| **Cross-Site Scripting (XSS)** | Malicious scripts embedded in blog content or guestbook | 1. Reviewed production CSP.<br>2. Content validated against an allowlisted schema and rendered by safe typed React components.<br>3. Adversarial URL, attribute and payload tests; structured AST alone is not an XSS defense. |
 | **SQL Injection (SQLi)** | Attacker injecting SQL via search or filter inputs | Parameterized SQL execution exclusively via **Drizzle ORM** against Cloudflare D1. Zero string concatenation in query construction. |
 | **Cross-Site Request Forgery (CSRF)** | Attacker tricking admin into executing state-changing requests | SameSite cookies for session tokens, custom header validation (`X-Requested-With`, `Origin` verification), and Cloudflare Access tokens. |
 | **Bot Spam & Denial of Wallet** | Automated bots flooding contact form or guestbook | **Cloudflare Turnstile** integration on public mutation endpoints. Server-side validation of Turnstile token before accepting payload. |
@@ -54,20 +54,17 @@ Administrative functionality is never secured simply by omitting links in the UI
 ## 3. Content Security Policy (CSP) Directives
 
 ```http
-Content-Security-Policy:
+Content-Security-Policy: (illustrative policy outline; validate against final Next/OpenNext output)
   default-src 'self';
-  script-src 'self' 'unsafe-eval' https://challenges.cloudflare.com https://static.cloudflareinsights.com;
-  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  font-src 'self' https://fonts.gstatic.com data:;
-  img-src 'self' data: blob: https:;
-  connect-src 'self' https://cloudflareinsights.com https://challenges.cloudflare.com;
+  script-src 'self' 'nonce-{per-response-nonce}' https://challenges.cloudflare.com;
+  style-src 'self' 'nonce-{per-response-nonce}';
+  font-src 'self';
+  img-src 'self' data: blob:;
+  connect-src 'self' https://challenges.cloudflare.com;
   frame-src https://challenges.cloudflare.com;
-  object-src 'none';
-  base-uri 'self';
-  form-action 'self';
-  frame-ancestors 'none';
+  object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';
 ```
-*(Note: `'unsafe-eval'` is permitted selectively in development for WebGL shader compilation and Turbopack hot reloading; locked down in production).*
+This is not an active header configuration. Verify Next.js nonce propagation and any analytics/Turnstile endpoints before enforcing it. Do not allow `unsafe-eval` in production without a separately reviewed requirement; shader compilation uses WebGL APIs and does not by itself justify that script directive.
 
 ---
 

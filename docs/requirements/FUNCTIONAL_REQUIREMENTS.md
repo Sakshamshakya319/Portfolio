@@ -92,7 +92,7 @@ The platform provides five alternative visual representations driven by a shared
 - **Global Navigation:** Instant keyboard-driven routing to any section, project, post, or experiment.
 - **Search & Filtering:** Real-time client-side search across indexed projects, blogs, and experiments.
 - **Action Triggers:** Switch experience themes, replay introduction experience, toggle sound effects, and copy contact details.
-- **Accessibility:** Full WCAG 2.1 AA keyboard navigation (Arrow keys, Enter, Escape) and screen-reader accessibility.
+- **Accessibility target:** WCAG 2.2 AA keyboard navigation (Arrow keys, Enter, Escape) and screen-reader support; verify against implemented UI before claiming conformance.
 
 ### 2.8. Living Activity Timeline
 - **Chronological Feed:** Aggregated stream of recent technical endeavors, including:

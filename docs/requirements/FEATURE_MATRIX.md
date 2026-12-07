@@ -19,7 +19,7 @@
 | ID | Feature Name | Domain | Priority | Target Phase | Key Acceptance Criteria | Storage / Compute Dependencies |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
 | **FEAT-01** | Multi-Route App Router Architecture | Infrastructure | **P0** | Phase 1 & 2 | Public `(public)` and admin `(admin)` route groups functional with zero collision. | Next.js App Router |
-| **FEAT-02** | Cloudflare Workers & D1 Integration | Infrastructure | **P0** | Phase 3 & 4 | Drizzle ORM connecting to local D1 emulator and remote D1 without Node.js native API leaks. | D1, Drizzle, OpenNext |
+| **FEAT-02** | Cloudflare Workers & D1 Integration | Infrastructure | **P0** | Phase 3 & 4 | OpenNext/Wrangler preview succeeds; required APIs and bindings work in the selected Workers runtime; Drizzle/D1 local migrations and queries pass. | D1, Drizzle, OpenNext |
 | **FEAT-03** | Zero Trust Admin Authentication | Security | **P0** | Phase 6 | `/admin` routes inaccessible without valid Cloudflare Access JWT; server-side signature verified. | Cloudflare Access |
 | **FEAT-04** | Unified Theme Engine | Themes | **P0** | Phase 5 | 5 themes (Obsidian, Canvas, Terminal, Blueprint, Focus) switchable via CSS variables with zero DOM duplication. | Client Context / Cookies |
 | **FEAT-05** | Digital Identity & Career Journey | Identity | **P1** | Phase 7 | Responsive hero, verified capabilities matrix, career timeline, and downloadable resume. | D1 (Profile, Experience) |
@@ -32,9 +32,10 @@
 | **FEAT-12** | Universal Command Palette (`Cmd+K`) | Navigation | **P1** | Phase 13 | Global navigation, instantaneous search, theme switching, action triggers, full a11y. | cmdk / In-Memory Index |
 | **FEAT-13** | Living Activity Timeline | Activity | **P1** | Phase 12 | Automated activity aggregation upon publishing; manual status updates ("Now" page). | D1 (Activity Log) |
 | **FEAT-14** | Edge CMS Studio | CMS | **P1** | Phase 6 | WYSIWYG block editor (Tiptap), draft/publish states, metadata authoring, audit logging. | D1 / Cloudflare Workers |
-| **FEAT-15** | Inbound Contact & Guestbook | Interaction | **P2** | Phase 12 | Validated form with Turnstile bot protection; message moderation queue in admin dashboard. | D1 (Inbox, Guestbook) |
+| **FEAT-15** | Private Inbound Contact | Interaction | **P0** | Phase 7 | Validated contact form, server-verified Turnstile, rate limits, private inbox authorization, retention/deletion and moderation workflow. | D1 (Inbox), Turnstile, Access |
 | **FEAT-16** | Edge Caching & Cache Invalidation | Performance | **P1** | Phase 13 | Edge cache headers on public routes; automated purge on CMS publish; sub-400ms TTFB. | Cloudflare Edge Cache |
-| **FEAT-17** | Performance & Accessibility Audits | QA | **P0** | Phase 13 | Lighthouse score >= 90; WCAG 2.1 AA pass; zero high-severity security vulnerabilities. | Automated CI / Playwright |
+| **FEAT-17** | Performance & Accessibility Audits | QA | **P0** | Phase 13 | Measured performance budgets; WCAG 2.2 AA audit and manual keyboard/screen-reader review; no unresolved high-severity security findings. | Automated CI / Playwright |
+| **FEAT-18** | Public Guestbook | Interaction | **P2** | Phase 12 | Opt-in public display, moderation queue, abuse controls, deletion lifecycle, privacy notice and server-side submission validation. | D1 (Guestbook), Turnstile, Access |
 
 ---
 

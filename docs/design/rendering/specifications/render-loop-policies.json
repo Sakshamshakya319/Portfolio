@@ -1,0 +1,12 @@
+{
+  "title": "Documentation-only rendering loop policies",
+  "status": "proposed",
+  "notes": "R3F scheduler is the planned single scene-loop owner; no runtime settings are declared here.",
+  "modes": [
+    { "id": "continuous", "eligibleWhen": "visible-purposeful-animation", "stopWhen": ["animation-complete", "hidden", "offscreen", "reduced-motion", "route-away"] },
+    { "id": "demand", "eligibleWhen": "static-or-discrete-scene", "wakeWith": "invalidate-after-state-change" },
+    { "id": "suspended", "eligibleWhen": "no-active-scene-focus-hidden-or-failed", "wakeWith": "explicit-eligible-activation" },
+    { "id": "manual", "eligibleWhen": "future-deterministic-debug-or-test-only", "wakeWith": "explicit-step" }
+  ],
+  "invariants": ["one-scheduler-owner", "delta-in-seconds-and-clamped", "no-react-state-write-per-frame", "stop-hidden-work"]
+}

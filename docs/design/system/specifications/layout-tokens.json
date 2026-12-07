@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "Living Portfolio - Layout Tokens",
+  "version": "1.0.0",
+  "description": "Grid, container, breakpoint, and baseline spacing tokens",
+  "containers": {
+    "cinematic": { "value": "1600px", "rem": "100rem", "variable": "--container-cinematic" },
+    "cms": { "value": "1400px", "rem": "87.5rem", "variable": "--container-cms" },
+    "standard": { "value": "1200px", "rem": "75rem", "variable": "--container-standard" },
+    "caseStudy": { "value": "1000px", "rem": "62.5rem", "variable": "--container-case-study" },
+    "editorial": { "value": "720px", "rem": "45rem", "variable": "--container-editorial" }
+  },
+  "breakpoints": {
+    "sm": { "minWidth": "640px", "columns": 4, "gutter": "16px" },
+    "md": { "minWidth": "768px", "columns": 8, "gutter": "24px" },
+    "lg": { "minWidth": "1024px", "columns": 12, "gutter": "32px" },
+    "xl": { "minWidth": "1280px", "columns": 12, "gutter": "48px" },
+    "2xl": { "minWidth": "1536px", "columns": 12, "gutter": "64px" }
+  },
+  "gutterPage": {
+    "clamp": "clamp(1.0rem, 0.5rem + 2.5vw, 4.0rem)",
+    "variable": "--gutter-page"
+  },
+  "baselineGridPx": 4
+}

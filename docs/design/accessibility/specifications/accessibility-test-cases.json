@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "status": "future-test-plan-only",
+  "cases": [
+    {"id":"A11Y-001","area":"keyboard","criteria":["2.1.1","2.1.2","2.4.3","2.4.7"],"assertion":"All actions work by keyboard; order is meaningful; visible focus; no traps."},
+    {"id":"A11Y-002","area":"modal","criteria":["2.1.2","2.4.3","4.1.2"],"assertion":"True modal contains focus, has visible close, Escape behavior, and restores focus."},
+    {"id":"A11Y-003","area":"reflow","criteria":["1.4.10","1.4.4","1.4.12"],"assertion":"At 320 CSS px/400% zoom and spacing overrides, content/function remains without page-level 2D scroll."},
+    {"id":"A11Y-004","area":"contrast","criteria":["1.4.3","1.4.11"],"assertion":"Resolved colors meet text and non-text thresholds in five themes and all interactive states."},
+    {"id":"A11Y-005","area":"media","criteria":["1.1.1","1.3.1"],"assertion":"Informative images/diagrams have text alternatives; decoration is ignored."},
+    {"id":"A11Y-006","area":"motion","criteria":["2.2.2","2.3.1","2.5.4"],"assertion":"Reduced motion and skip/stop controls work; no harmful flash or required motion."},
+    {"id":"A11Y-007","area":"targets","criteria":["2.5.7","2.5.8"],"assertion":"Drag has alternative; targets meet 24px AA minimum or exception, with 44px project target for key controls."},
+    {"id":"A11Y-008","area":"forms","criteria":["3.3.1","3.3.2","3.3.3","4.1.3"],"assertion":"Labels, instructions, field errors, recovery and submission status are perceivable."},
+    {"id":"A11Y-009","area":"screen-reader","criteria":["1.3.1","1.3.2","2.4.2","4.1.2","4.1.3"],"assertion":"Landmarks, headings, names, values and status changes are meaningful."},
+    {"id":"A11Y-010","area":"focus-obscured","criteria":["2.4.11"],"assertion":"Sticky headers/TOC/dialog viewport do not completely obscure focused components."},
+    {"id":"A11Y-011","area":"public-search","criteria":["2.1.1","4.1.3"],"assertion":"Palette is touch/keyboard usable; errors/no results announced without noisy updates."},
+    {"id":"A11Y-012","area":"diagram-lab","criteria":["1.1.1","2.1.1","2.5.7"],"assertion":"Canvas content has structured alternative and no drag-only operation."},
+    {"id":"A11Y-013","area":"five-themes","criteria":["1.4.3","1.4.11","1.4.1"],"assertion":"Contrast, selected and status cues pass for each resolved theme palette."},
+    {"id":"A11Y-014","area":"admin","criteria":["1.3.1","2.1.1","3.3.1"],"assertion":"Mobile editing, moderation, forms, tables and publish recovery remain operable."}
+  ]
+}

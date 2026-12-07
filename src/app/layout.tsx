@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { publicEnv } from "@/config/public-env";
+import { siteConfig } from "@/config/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Living Portfolio — Always Building",
-  description: "A premium, interactive personal portfolio platform and private CMS.",
+  metadataBase: publicEnv.appUrl,
+  title: {
+    default: `${siteConfig.authorName} — ${siteConfig.name}`,
+    template: `%s | ${siteConfig.authorName} · ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
 };
 
 export default function RootLayout({
@@ -12,8 +18,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-neutral-950 font-sans text-neutral-100 antialiased">
+    <html
+      data-theme={siteConfig.defaultExperience}
+      lang={siteConfig.defaultLocale}
+    >
+      <body className="min-h-screen bg-bg-base font-sans text-text-primary antialiased selection:bg-accent-muted selection:text-text-primary">
         {children}
       </body>
     </html>

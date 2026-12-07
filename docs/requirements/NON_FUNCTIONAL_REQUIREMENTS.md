@@ -33,7 +33,7 @@ flowchart LR
 
 ## 2. Accessibility (a11y) Requirements
 
-- **Compliance Level:** Strict adherence to **WCAG 2.1 Level AA**.
+- **Target:** WCAG 2.2 Level AA. These are requirements, not a claim of current product conformance; validate implemented pages and flows.
 - **Keyboard Navigation:** Every interactive element (menus, command palette, tabs, code copy buttons, theme switches) must be navigable and operable using `Tab`, `Shift+Tab`, `Enter`, `Space`, and `Escape`.
 - **Focus Management:** Visible, high-contrast focus rings (`focus-visible`); focus traps inside modals and command palette with seamless restoration upon exit.
 - **Screen Reader Support:** Semantic HTML5 landmarks (`header`, `main`, `nav`, `aside`, `footer`), explicit `aria-expanded`, `aria-haspopup`, and dynamic status updates via `aria-live`.

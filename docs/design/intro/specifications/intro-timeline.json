@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "documentation-only",
+  "targetDurationMs": 4500,
+  "hardMaximumMs": 5000,
+  "graphicsReadinessDeadlineMs": 350,
+  "segments": [
+    { "id": "origin", "startMs": 0, "endMs": 350, "concurrent": ["skip-visible", "graphics-prepare"] },
+    { "id": "imagine", "startMs": 350, "endMs": 1150, "concurrent": ["copy-imagine", "sparse-points"] },
+    { "id": "explore", "startMs": 1150, "endMs": 1950, "concurrent": ["copy-explore", "node-connections"] },
+    { "id": "build", "startMs": 1950, "endMs": 2900, "concurrent": ["copy-build", "edge-construction", "small-camera-approach"] },
+    { "id": "evolve", "startMs": 2900, "endMs": 3750, "concurrent": ["copy-evolve", "material-change", "small-camera-orbit"] },
+    { "id": "identity", "startMs": 3750, "endMs": 4150, "concurrent": ["copy-always-building", "home-layout-reveal"] },
+    { "id": "homepage", "startMs": 4150, "endMs": 4500, "concurrent": ["overlay-clear", "resource-handoff-or-disposal"] }
+  ],
+  "interruptions": {
+    "skip": "cancel-now-reveal-content-mark-version-seen-cleanup",
+    "navigation": "abort-without-redirect-or-completion-write",
+    "hiddenTab": "suspend-and-finish-or-reveal-on-return",
+    "readinessTimeout": "select-static-fallback-no-extension",
+    "hardMaximum": "reveal-content-and-cleanup"
+  }
+}

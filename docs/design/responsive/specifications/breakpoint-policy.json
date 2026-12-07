@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "status": "proposed-documentation-only",
+  "source": "../../system/specifications/layout-tokens.json",
+  "breakpointsPx": {"base":0,"sm":640,"md":768,"lg":1024,"xl":1280,"2xl":1536},
+  "reviewViewportsPx": [320,360,390,430,640,768,1024,1280,1440,1920,2560],
+  "reflowReview": {"widthCssPx":320,"heightCssPx":256,"zoomPercent":400},
+  "rule": "Review widths are not additional breakpoints; retain mobile-first Tailwind defaults and document content-driven exceptions."
+}

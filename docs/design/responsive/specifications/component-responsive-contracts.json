@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "status": "proposed-documentation-only",
+  "components": [
+    {"id":"public-header","minWidth":320,"desktop":"primary nav","tablet":"compact/overflow","mobile":"brand, search, drawer","input":"link/button; no hover-only info","fallback":"server links"},
+    {"id":"mobile-menu","minWidth":320,"desktop":"not needed","tablet":"same drawer if overflow","mobile":"scrollable modal drawer","input":"touch/keyboard","fallback":"visible route links"},
+    {"id":"hero","minWidth":320,"desktop":"bounded lattice + copy","tablet":"balanced zones","mobile":"identity/action first","input":"no cursor dependency","fallback":"static motif"},
+    {"id":"chapter-heading","minWidth":320,"desktop":"editorial heading","tablet":"fluid scale","mobile":"wrapping heading","input":"anchor if navigable","fallback":"semantic heading"},
+    {"id":"project-preview","minWidth":320,"desktop":"asymmetric","tablet":"adaptive columns","mobile":"single column","input":"link always visible","fallback":"text summary"},
+    {"id":"project-filters","minWidth":320,"desktop":"inline","tablet":"wrap/disclose","mobile":"summary + filter dialog","input":"labeled native controls","fallback":"URL/index links"},
+    {"id":"article-preview","minWidth":320,"desktop":"editorial grid","tablet":"balanced","mobile":"reading list","input":"named link","fallback":"text/date"},
+    {"id":"article-body","minWidth":320,"desktop":"720px max","tablet":"bounded measure","mobile":"single column","input":"native scrolling","fallback":"server text"},
+    {"id":"table-of-contents","minWidth":320,"desktop":"side list","tablet":"disclosure","mobile":"native disclosure","input":"fragment links","fallback":"headings remain"},
+    {"id":"code-block","minWidth":320,"desktop":"bounded code","tablet":"bounded code","mobile":"local horizontal scroll","input":"copy button","fallback":"readable code text"},
+    {"id":"architecture-diagram","minWidth":320,"desktop":"canvas + controls","tablet":"bounded","mobile":"simplified + summary","input":"keyboard/single pointer","fallback":"component/relationship list"},
+    {"id":"experiment-preview","minWidth":320,"desktop":"static gallery card","tablet":"static preview","mobile":"static preview","input":"explicit start","fallback":"image/text"},
+    {"id":"experiment-viewport","minWidth":320,"desktop":"activated canvas","tablet":"bounded + controls","mobile":"explicit start + stacked controls","input":"labeled input methods","fallback":"static explanation"},
+    {"id":"activity-timeline","minWidth":320,"desktop":"structured timeline","tablet":"balanced","mobile":"vertical list","input":"ordinary links","fallback":"dated text"},
+    {"id":"theme-selector","minWidth":320,"desktop":"popover/dialog","tablet":"panel","mobile":"viewport-bounded selector","input":"radio/button semantics","fallback":"current theme text"},
+    {"id":"command-palette","minWidth":320,"desktop":"centered dialog","tablet":"bounded dialog","mobile":"keyboard-aware sheet","input":"touch + keyboard","fallback":"normal search/routes"},
+    {"id":"footer","minWidth":320,"desktop":"multi-column","tablet":"reflow","mobile":"stacked links","input":"native links","fallback":"visible links"},
+    {"id":"contact-form","minWidth":320,"desktop":"grouped","tablet":"reflow","mobile":"single column","input":"labeled controls","fallback":"approved direct contact"},
+    {"id":"dialog","minWidth":320,"desktop":"bounded modal","tablet":"fit viewport","mobile":"full-height if useful","input":"true modal semantics","fallback":"inline route"},
+    {"id":"tooltip","minWidth":320,"desktop":"hover + focus","tablet":"focus/tap","mobile":"explicit trigger","input":"dismissible","fallback":"visible description"},
+    {"id":"button","minWidth":320,"desktop":"token size","tablet":"same","mobile":"44px project target","input":"native button","fallback":"no motion"},
+    {"id":"input","minWidth":320,"desktop":"token size","tablet":"same","mobile":"full width + keyboard-safe","input":"label and error","fallback":"native control"},
+    {"id":"cms-sidebar","minWidth":320,"desktop":"persistent","tablet":"collapsible","mobile":"drawer","input":"named nav","fallback":"route list"},
+    {"id":"cms-table","minWidth":320,"desktop":"labeled table","tablet":"hide low priority columns","mobile":"labeled cards/list","input":"keyboard operations","fallback":"preserve field/value"},
+    {"id":"tiptap-editor","minWidth":320,"desktop":"grouped toolbar","tablet":"overflow menu","mobile":"wrapping/contextual toolbar","input":"preserve editor keys","fallback":"safe draft text"},
+    {"id":"media-gallery","minWidth":320,"desktop":"responsive grid","tablet":"flex grid","mobile":"compact list/grid","input":"selection announced","fallback":"file metadata"},
+    {"id":"webgl-canvas","minWidth":320,"desktop":"bounded enhanced tier","tablet":"responsive frame","mobile":"opt-in/static first","input":"no essential cursor","fallback":"static accessible motif"}
+  ]
+}

@@ -29,14 +29,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 2. Visual Design & Creative Direction
 - **Human-Crafted Aesthetics:** Avoid generic AI templates, floating 3D donuts/spheres, and sluggish frosted glassmorphism.
 - **Five Shared Themes:** Support all five themes (**Obsidian**, **Canvas**, **Terminal**, **Blueprint**, **Focus**) through dynamic CSS custom properties without duplicating HTML or business logic.
-- **Accessibility & Motion Fallback:** Strictly obey `@media (prefers-reduced-motion: reduce)` by providing instantaneous transitions. Maintain WCAG 2.1 AA 4.5:1 text contrast.
+- **Accessibility & Motion Fallback:** Treat WCAG 2.2 AA as the target; provide reduced-motion behavior and verify contrast in rendered UI. No conformance claim before implementation testing.
+- **Runtime compatibility:** The target is OpenNext on Cloudflare Workers. Check the exact Next.js 16 local docs and selected adapter/runtime APIs; do not assume a local `next build` proves Worker compatibility.
 - **Inspiration Over Duplication:** Use Stitch and 21st for visual inspiration, not wholesale component copying.
 
 ---
 
 ## 3. Skill & Tool Utilization Governance
 - **Discover Before Invoking:** Verify tool availability and read skill instructions before invoking tools.
-- **Official Documentation via Context7:** Validate API assumptions for Next.js, Tailwind, Drizzle, and Cloudflare using Context7 or verified official docs.
+- **Official Documentation:** Validate API assumptions against Context7 when available or the current official docs. For installed Next.js 16, read the version-matched guides in `node_modules/next/dist/docs/` before changing code.
 - **Phase-Appropriate Tools:**
   - Design tools (`StitchMCP`, `21st`, `tailwindcss`) for design and styling phases.
   - Browser testing tools (`playwright`, `chrome-devtools-mcp`) for validation and auditing phases.

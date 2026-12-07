@@ -1,9 +1,11 @@
 # System Architecture — Living Portfolio
 
-> **Status:** Approved Baseline  
-> **Platform Model:** Edge-Native Serverless Hybrid (Next.js App Router on Cloudflare Workers)  
-> **Infrastructure Layer:** Cloudflare Free-Tier Edge Services  
+> **Status:** Target architecture specification; not implemented or deployed
+> **Platform Model:** Edge-Native Serverless Hybrid (Next.js App Router on Cloudflare Workers)
+> **Infrastructure Layer:** Cloudflare Free-Tier Edge Services
 > **Related Document:** [Tech Stack](./TECH_STACK.md)
+
+> **Current implementation:** The app has a placeholder `/` route and `/_not-found`. No admin/API routes, Worker adapter, D1 binding, auth, CMS, or WebGL runtime is present. A passing `next build` is local Next.js evidence only.
 
 ---
 
@@ -50,15 +52,15 @@ flowchart TB
     Browser -->|Protected /admin Request| Access
     Access -->|Verified Identity JWT| NextServer
     CDN -->|Cache Miss / SSR| NextServer
-    
+
     NextServer --> RouteHandling
     PublicGroup --> ServerCore
     AdminGroup --> ServerCore
     APIRoutes --> ServerCore
-    
+
     DomainServices --> DrizzleORM
     DrizzleORM -->|Binding: env.DB| D1
-    
+
     ClientEngine -.-> WebGLStage
     ClientEngine -.-> MotionStage
     ClientEngine -.-> ThemeEngine

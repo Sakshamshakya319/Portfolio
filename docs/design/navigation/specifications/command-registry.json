@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "status": "proposed",
+  "invocation": {"keys":["Ctrl+K","Meta+K"],"escapeCloses":true,"mobileVisibleTrigger":true},
+  "commands": [
+    {"id":"nav.home","label":"Home","type":"navigate","href":"/"},
+    {"id":"nav.work","label":"Work","type":"navigate","href":"/work"},
+    {"id":"nav.journal","label":"Journal","type":"navigate","href":"/blog"},
+    {"id":"nav.lab","label":"Lab","type":"navigate","href":"/lab"},
+    {"id":"nav.about","label":"About","type":"navigate","href":"/about"},
+    {"id":"nav.now","label":"Now","type":"navigate","href":"/now"},
+    {"id":"nav.changelog","label":"Changelog","type":"navigate","href":"/changelog"},
+    {"id":"nav.resume","label":"Résumé","type":"navigate","href":"/resume"},
+    {"id":"nav.contact","label":"Contact","type":"navigate","href":"/contact"},
+    {"id":"action.replay-intro","label":"Replay introduction","type":"allowlisted-action","availability":"settings"},
+    {"id":"action.copy-link","label":"Copy current page link","type":"allowlisted-action"},
+    {"id":"theme.obsidian","label":"Use Obsidian theme","type":"theme-select","value":"obsidian"},
+    {"id":"theme.canvas","label":"Use Canvas theme","type":"theme-select","value":"canvas"},
+    {"id":"theme.terminal","label":"Use Terminal theme","type":"theme-select","value":"terminal"},
+    {"id":"theme.blueprint","label":"Use Blueprint theme","type":"theme-select","value":"blueprint"},
+    {"id":"theme.focus","label":"Use Focus theme","type":"theme-select","value":"focus"}
+  ],
+  "constraints": {"arbitraryCode":false,"arbitraryUrls":false,"adminCommandsInPublicRegistry":false,"contentResults":"published-only"}
+}

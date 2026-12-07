@@ -19,8 +19,8 @@ Deploy Next.js 16 with App Router to Cloudflare Workers using `@opennextjs/cloud
 
 ### Consequences
 - **Positive:** Full access to React Server Components (RSC), streamlined metadata generation, nested route groups (`(public)` and `(admin)`), and edge-native serverless execution.
-- **Negative:** Requires rigorous verification to ensure zero Node.js native API dependencies (`fs`, `child_process`, `net`) exist in runtime code paths.
-- **Mitigation:** Strict CI type checking and automated build verification targeting the V8 edge runtime.
+- **Negative:** Requires verification of the selected OpenNext adapter, its supported Node.js APIs, and dependencies in a Workers runtime.
+- **Mitigation:** CI type checking plus an actual OpenNext/Wrangler preview; a normal Next build is not Worker runtime evidence.
 
 ---
 
@@ -72,9 +72,9 @@ The digital journal and case studies require rich content authoring (formatting,
 Author and store content as validated Tiptap ProseMirror AST JSON in Cloudflare D1, rendered on the frontend using dedicated React Server Components.
 
 ### Consequences
-- **Positive:** Content can be updated and published through the private CMS in real time without triggering application redeployments; eliminating MDX compilation on the edge eliminates CPU limit bottlenecks; AST structure is completely immune to arbitrary `<script>` XSS injection.
+- **Positive:** Content can be updated and published through a future private CMS without application redeployments; structured content avoids treating arbitrary HTML as the authoring format.
 - **Negative:** Requires custom AST-to-React renderer components for unique block types.
-- **Mitigation:** Modular renderer registry in `src/editor/renderers/`.
+- **Mitigation:** Validate nodes, attributes, links and embeds against an allowlist and render through safe components; adversarial payload tests are required. JSON AST shape alone does not prevent XSS.
 
 ---
 
@@ -108,9 +108,115 @@ The private CMS dashboard requires ironclad security. Rolling custom authenticat
 Protect all `/admin/*` and administrative API routes at the network boundary using Cloudflare Access (Zero Trust) with GitHub/Google SSO, complemented by Worker-side cryptographic JWT signature validation.
 
 ### Consequences
-- **Positive:** Free for up to 50 users; multi-factor authentication (MFA) handled by trusted identity providers; unauthorized traffic is blocked at the Cloudflare edge before reaching Worker compute or consuming invocation quotas.
+- **Positive:** Identity-provider MFA and an edge access policy can block unauthorized requests before Worker compute; exact plan, account seat limits and onboarding requirements must be verified for the selected account.
 - **Negative:** Requires Cloudflare Zero Trust account configuration during deployment phase.
-- **Mitigation:** Documented setup procedures in deployment guides; clear mock bypass during local development.
+- **Mitigation:** Documented setup procedures in deployment guides. No local authentication bypass is permitted; until Access and application authorization exist, `/admin` returns only a neutral unavailable state.
+
+---
+
+## ADR-007: Public Route Groups, URL-Backed Discovery, and Search Boundary
+
+### Status
+**Proposed — Task 1.7 documentation; implementation and approval pending**
+
+### Context
+The portfolio needs stable public content routes, an administrative CMS boundary, shareable discovery state, and a lightweight search experience. Next.js route groups organize file structure but do not alter URLs or provide authorization. The project also targets Cloudflare Workers and D1 and avoids unnecessary client state and paid search services.
+
+### Decision
+- Organize future App Router files under `(public)` and `(admin)` groups while keeping one root layout and unique concrete URL paths.
+- Keep public content routes canonical; represent project/journal facets and submitted search state in validated query parameters rather than creating category/tag/technology routes without a distinct editorial requirement.
+- Use local allowlisted commands for route/theme actions and a bounded published-content search backed by D1 full-text search if the implementation phase confirms its operational fit.
+- Treat `/admin/*` as private only when Cloudflare Access and server-side authorization protect every page, action, and API. Route groups, `robots.txt`, and `noindex` are not security controls.
+- Preserve Task 1.6 behavior: direct deep links bypass the intro, internal navigation never replays it, and route changes preserve theme preference.
+
+### Consequences
+- **Positive:** URLs stay shareable and browser history remains authoritative; route organization is clear; content search and admin data have explicit trust boundaries.
+- **Negative:** Search indexing and query parsing require validation, bounded results, and publication lifecycle synchronization; route groups alone can be mistaken for security if implemented carelessly.
+- **Mitigation:** Keep this ADR proposed until implementation review; validate query parameters, include only published records, and enforce authorization independently at every server boundary.
+
+### References
+- [Task 1.7 navigation architecture](../design/navigation/NEXTJS_ROUTE_ARCHITECTURE.md)
+- [Search architecture](../design/navigation/SEARCH_ARCHITECTURE.md)
+- [Admin route inventory](../design/navigation/ADMIN_ROUTE_INVENTORY.md)
+
+---
+
+## ADR-008: Responsive Layout and Capability Policy
+
+### Status
+**Proposed — Task 1.8 specification; implementation and approval pending**
+
+### Context
+The site must serve varied viewport sizes, input devices, user preferences, graphics capability, and networks while preserving the five themes, content routes, and Cloudflare Workers architecture. Existing design tokens already define five mobile-first breakpoints and five maximum container widths.
+
+### Decision
+- Retain the existing Tailwind CSS v4 breakpoints and container tokens; treat the Task 1.8 widths as review points, not additional global breakpoints.
+- Treat viewport, input, accessibility preferences, graphics, and network as separate responsive inputs. Width does not select a graphics tier or theme.
+- Keep native scrolling and server-rendered content as the baseline; defer expensive graphics and provide static alternatives.
+- Target WCAG 2.2 AA for future implementation evidence; keep the project 44px important-control policy distinct from WCAG AA 2.5.8's 24px minimum and exceptions.
+- Do not introduce viewport-based server/device variants, paid media services, or device fingerprinting.
+
+### Consequences
+- **Positive:** Existing token system remains the source of truth; content, themes, and routes do not fork by device; unavailable capabilities do not block reading.
+- **Negative:** Token math, computed theme contrast, visual behavior, and real devices still require implementation-phase validation.
+- **Mitigation:** Task 1.8 documents formula/contrast discrepancies and candidate corrections; validate computed styles, browsers, assistive technologies, and physical devices before claiming conformance.
+
+### References
+- [Responsive architecture](../design/responsive/RESPONSIVE_ARCHITECTURE.md)
+- [Breakpoint strategy](../design/responsive/BREAKPOINT_STRATEGY.md)
+- [Accessibility architecture](../design/accessibility/ACCESSIBILITY_ARCHITECTURE.md)
+- [Color and contrast review](../design/accessibility/COLOR_AND_CONTRAST_REVIEW.md)
+
+---
+
+## ADR-009: Route-Scoped Rendering and Animation Ownership
+
+### Status
+**Proposed — Task 1.9 specification; implementation and approval pending**
+
+### Context
+The planned portfolio combines first-visit motion, five visual themes, procedural WebGL, editorial content, and optional Lab/Journal graphics. A permanent canvas and overlapping animation drivers would add client work to routes that do not need graphics, complicate cleanup, and risk making GPU support or motion a requirement for navigation. Existing Task 1.5 material tables include candidate counts and a persistent animated-theme policy that have not been measured or implemented.
+
+### Decision
+- Keep the default route and content server-rendered; isolate browser/GPU code in small client boundaries and load it by route/feature need.
+- Use a single shared homepage/intro canvas owner, with scene-state handoff; no ambient canvas on other routes. Lab/Journal graphics are explicit, allowlisted, and independently owned. Focus does not initialize decorative WebGL.
+- Assign one active authority to each animated property: CSS for simple UI, optional Motion for richer UI, GSAP for selected cinematic DOM sequences, and R3F/Three for scene properties. Keep native document scrolling as baseline; Lenis remains optional.
+- Use typed scene, theme, quality, uniform, and resource lifecycle contracts. Prefer demand/suspended rendering; continuous rendering is bounded to visible purposeful motion.
+- Treat prior particle counts, quality labels, device thresholds, and frame budgets as uncalibrated candidates until measured on target devices.
+
+### Consequences
+- **Positive:** Content remains usable without WebGL; route bundles and graphics ownership are easier to audit; theme transitions can reuse scene structure; cleanup responsibilities are explicit.
+- **Negative:** A shared intro/home scene and explicit scene policy require careful route/theme lifecycle integration; exact quality thresholds require implementation profiling.
+- **Mitigation:** Keep this ADR proposed; implement a minimal verified scene first, validate Next/OpenNext compatibility and package peer ranges, then measure bundle/frame/memory behavior before expanding effects.
+
+### References
+- [Creative rendering architecture](../design/rendering/CREATIVE_RENDERING_ARCHITECTURE.md)
+- [Canvas and route architecture](../design/rendering/WEBGL_CANVAS_ARCHITECTURE.md)
+- [Animation engine architecture](../design/rendering/ANIMATION_ENGINE_ARCHITECTURE.md)
+- [Adaptive quality policy](../design/rendering/INTERACTION_AND_ADAPTIVE_QUALITY.md)
+- [Task 1.5 WebGL theme integration](../design/experiences/WEBGL_THEME_INTEGRATION.md)
+
+---
+
+## ADR-010: Fail-Closed Portfolio Studio Until Authorization Exists
+
+### Status
+**Implemented for the Task 2.3 layout foundation; authentication and authorization remain pending**
+
+### Context
+The repository has no Cloudflare Access integration, application session, or administrative authorization guard. A route group and `noindex` metadata do not protect administrative functionality.
+
+### Decision
+- Keep `/admin` in its own route group and render a neutral unavailable message until access control is implemented.
+- Do not render private records, management actions, credentials, or a development authentication bypass.
+- Keep the Portfolio Studio shell structurally separate from the public shell. Its presence does not claim that the route is authenticated.
+- Apply `noindex` metadata as an indexing policy only; it is not an access control.
+- Require the future authorization phase to protect every administrative page, data read, mutation, and API independently before replacing the unavailable response with workspace functionality.
+
+### Consequences
+- **Positive:** The route can be structurally prepared without exposing an unsecured CMS or implying that security exists.
+- **Negative:** Portfolio Studio remains unavailable until network and application authorization are verified.
+- **Mitigation:** Keep the unavailable response static and data-free; verify the actual access boundary before enabling administrative functionality.
 
 ---
 

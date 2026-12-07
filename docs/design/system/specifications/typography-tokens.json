@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json.schemastore.org/design-tokens.json",
+  "name": "Living Portfolio - Typography Tokens",
+  "version": "1.0.0",
+  "description": "Typography scales, font families, and fluid clamps for Living Portfolio",
+  "fontFamilies": {
+    "display": {
+      "family": "Space Grotesk",
+      "fallbacks": ["system-ui", "-apple-system", "sans-serif"],
+      "classification": "Geometric Grotesque",
+      "license": "SIL OFL 1.1",
+      "variable": "--font-display"
+    },
+    "sans": {
+      "family": "Inter",
+      "fallbacks": ["-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+      "classification": "Neo-Grotesque",
+      "license": "SIL OFL 1.1",
+      "variable": "--font-sans"
+    },
+    "serif": {
+      "family": "Newsreader",
+      "fallbacks": ["Georgia", "Cambria", "Times New Roman", "serif"],
+      "classification": "Transitional Variable Serif",
+      "license": "SIL OFL 1.1",
+      "variable": "--font-serif"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "fallbacks": ["SF Mono", "Fira Code", "Cascadia Code", "monospace"],
+      "classification": "Monospaced Programmer Sans",
+      "license": "Apache 2.0",
+      "variable": "--font-mono"
+    }
+  },
+  "fluidScales": {
+    "hero": {
+      "clamp": "clamp(2.75rem, 1.85rem + 4.6vw, 5.5rem)",
+      "minPx": 44,
+      "maxPx": 88,
+      "lineHeight": 1.05,
+      "letterSpacing": "-0.035em",
+      "variable": "--type-size-hero"
+    },
+    "display1": {
+      "clamp": "clamp(2.25rem, 1.65rem + 3.1vw, 4.0rem)",
+      "minPx": 36,
+      "maxPx": 64,
+      "lineHeight": 1.10,
+      "letterSpacing": "-0.030em",
+      "variable": "--type-size-display-1"
+    },
+    "display2": {
+      "clamp": "clamp(1.875rem, 1.45rem + 2.2vw, 3.0rem)",
+      "minPx": 30,
+      "maxPx": 48,
+      "lineHeight": 1.15,
+      "letterSpacing": "-0.025em",
+      "variable": "--type-size-display-2"
+    },
+    "3xl": {
+      "clamp": "clamp(1.5rem, 1.25rem + 1.3vw, 2.25rem)",
+      "minPx": 24,
+      "maxPx": 36,
+      "lineHeight": 1.20,
+      "letterSpacing": "-0.020em",
+      "variable": "--type-size-3xl"
+    },
+    "2xl": {
+      "clamp": "clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem)",
+      "minPx": 20,
+      "maxPx": 28,
+      "lineHeight": 1.25,
+      "letterSpacing": "-0.015em",
+      "variable": "--type-size-2xl"
+    },
+    "xl": {
+      "clamp": "clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem)",
+      "minPx": 18,
+      "maxPx": 22,
+      "lineHeight": 1.35,
+      "letterSpacing": "-0.010em",
+      "variable": "--type-size-xl"
+    },
+    "lg": {
+      "clamp": "clamp(1.0rem, 0.96rem + 0.2vw, 1.125rem)",
+      "minPx": 16,
+      "maxPx": 18,
+      "lineHeight": 1.45,
+      "letterSpacing": "-0.005em",
+      "variable": "--type-size-lg"
+    },
+    "base": {
+      "clamp": "clamp(0.9375rem, 0.92rem + 0.1vw, 1.0rem)",
+      "minPx": 15,
+      "maxPx": 16,
+      "lineHeight": 1.60,
+      "letterSpacing": "0em",
+      "variable": "--type-size-base"
+    },
+    "sm": {
+      "clamp": "clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem)",
+      "minPx": 13,
+      "maxPx": 14,
+      "lineHeight": 1.50,
+      "letterSpacing": "+0.005em",
+      "variable": "--type-size-sm"
+    },
+    "xs": {
+      "clamp": "clamp(0.6875rem, 0.67rem + 0.08vw, 0.75rem)",
+      "minPx": 11,
+      "maxPx": 12,
+      "lineHeight": 1.40,
+      "letterSpacing": "+0.015em",
+      "variable": "--type-size-xs"
+    },
+    "telemetry": {
+      "clamp": "clamp(0.625rem, 0.61rem + 0.05vw, 0.6875rem)",
+      "minPx": 10,
+      "maxPx": 11,
+      "lineHeight": 1.30,
+      "letterSpacing": "+0.050em",
+      "variable": "--type-size-telemetry"
+    }
+  }
+}

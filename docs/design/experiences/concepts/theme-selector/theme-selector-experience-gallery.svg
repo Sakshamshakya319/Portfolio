@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" style="background:#070709; font-family:'Space Grotesk', system-ui, sans-serif;">
+  <!-- Backdrop Blur Scrim Simulation -->
+  <rect width="1000" height="680" fill="#000000" fill-opacity="0.85" />
+
+  <!-- Experience Gallery Modal Card -->
+  <g transform="translate(100, 40)">
+    <rect width="800" height="600" rx="8" fill="#0e1117" stroke="#283141" stroke-width="1" />
+    
+    <!-- Modal Header -->
+    <text x="40" y="48" fill="#f0f4f8" font-size="22" font-weight="700">Select Experience Mode</text>
+    <text x="40" y="74" fill="#b0bac5" font-size="14" font-family="'Inter', sans-serif">Five distinct perspectives on the same architectural archive. Zero page reload.</text>
+    <line x1="40" y1="95" x2="760" y2="95" stroke="#1c222e" stroke-width="1" />
+
+    <!-- Theme 1 Card: Obsidian (Selected) -->
+    <g transform="translate(40, 115)">
+      <rect width="220" height="210" rx="6" fill="#151922" stroke="#6366f1" stroke-width="2" />
+      <circle cx="28" cy="28" r="8" fill="#6366f1" />
+      <text x="46" y="33" fill="#f0f4f8" font-size="16" font-weight="700">Obsidian</text>
+      <rect x="140" y="18" width="65" height="20" rx="3" fill="#6366f1" fill-opacity="0.2" />
+      <text x="148" y="32" fill="#818cf8" font-size="10" font-family="'JetBrains Mono', monospace">ACTIVE</text>
+      <text x="24" y="65" fill="#b0bac5" font-size="12" font-family="'Inter', sans-serif">Cinematic dark void with illuminated spatial 3D lattice.</text>
+      <line x1="24" y1="140" x2="196" y2="140" stroke="#283141" stroke-width="1" />
+      <text x="24" y="165" fill="#f0f4f8" font-size="11" font-family="'JetBrains Mono', monospace">BG: #070709</text>
+      <text x="24" y="185" fill="#818cf8" font-size="11" font-family="'JetBrains Mono', monospace">ACCENT: #6366F1</text>
+    </g>
+
+    <!-- Theme 2 Card: Canvas -->
+    <g transform="translate(290, 115)">
+      <rect width="220" height="210" rx="6" fill="#FBF9F5" stroke="#DDD5C3" stroke-width="1" />
+      <circle cx="28" cy="28" r="8" fill="#a73a00" />
+      <text x="46" y="33" fill="#141312" font-size="16" font-weight="700" font-family="'Newsreader', serif">Canvas</text>
+      <text x="24" y="65" fill="#3E3932" font-size="12" font-family="'Inter', sans-serif">Tactile linen paper with warm ink typography &amp; terracotta.</text>
+      <line x1="24" y1="140" x2="196" y2="140" stroke="#DDD5C3" stroke-width="1" />
+      <text x="24" y="165" fill="#141312" font-size="11" font-family="'JetBrains Mono', monospace">BG: #FBF9F5</text>
+      <text x="24" y="185" fill="#a73a00" font-size="11" font-family="'JetBrains Mono', monospace">ACCENT: #A73A00</text>
+    </g>
+
+    <!-- Theme 3 Card: Terminal -->
+    <g transform="translate(540, 115)">
+      <rect width="220" height="210" rx="0" fill="#000000" stroke="#F59E0B" stroke-width="1" />
+      <circle cx="28" cy="28" r="8" fill="#F59E0B" />
+      <text x="46" y="33" fill="#F0F0F0" font-size="16" font-weight="700" font-family="'JetBrains Mono', monospace">Terminal</text>
+      <text x="24" y="65" fill="#888888" font-size="12" font-family="'JetBrains Mono', monospace">Pure black void with amber/green phosphor glow.</text>
+      <line x1="24" y1="140" x2="196" y2="140" stroke="#333333" stroke-width="1" />
+      <text x="24" y="165" fill="#F0F0F0" font-size="11" font-family="'JetBrains Mono', monospace">BG: #000000</text>
+      <text x="24" y="185" fill="#F59E0B" font-size="11" font-family="'JetBrains Mono', monospace">ACCENT: #F59E0B</text>
+    </g>
+
+    <!-- Theme 4 Card: Blueprint -->
+    <g transform="translate(165, 345)">
+      <rect width="220" height="210" rx="2" fill="#0A1120" stroke="#06B6D4" stroke-width="1" />
+      <circle cx="28" cy="28" r="8" fill="#06B6D4" />
+      <text x="46" y="33" fill="#E0F2FE" font-size="16" font-weight="700">Blueprint</text>
+      <text x="24" y="65" fill="#BAE6FD" font-size="12" font-family="'Inter', sans-serif">CAD drafting navy with cyan wireframes &amp; diagrams.</text>
+      <line x1="24" y1="140" x2="196" y2="140" stroke="#163A63" stroke-width="1" />
+      <text x="24" y="165" fill="#E0F2FE" font-size="11" font-family="'JetBrains Mono', monospace">BG: #0A1120</text>
+      <text x="24" y="185" fill="#06B6D4" font-size="11" font-family="'JetBrains Mono', monospace">ACCENT: #06B6D4</text>
+    </g>
+
+    <!-- Theme 5 Card: Focus -->
+    <g transform="translate(415, 345)">
+      <rect width="220" height="210" rx="4" fill="#000000" stroke="#CCCCCC" stroke-width="1" />
+      <circle cx="28" cy="28" r="8" fill="#FFFFFF" />
+      <text x="46" y="33" fill="#FFFFFF" font-size="16" font-weight="700">Focus</text>
+      <text x="24" y="65" fill="#A6A6A6" font-size="12" font-family="'Inter', sans-serif">Distraction-free high contrast. Zero WebGL canvas.</text>
+      <line x1="24" y1="140" x2="196" y2="140" stroke="#383838" stroke-width="1" />
+      <text x="24" y="165" fill="#FFFFFF" font-size="11" font-family="'JetBrains Mono', monospace">BG: #000000</text>
+      <text x="24" y="185" fill="#FFFFFF" font-size="11" font-family="'JetBrains Mono', monospace">ACCENT: #FFFFFF</text>
+    </g>
+  </g>
+</svg>

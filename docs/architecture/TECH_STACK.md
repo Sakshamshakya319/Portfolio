@@ -1,6 +1,6 @@
 # Technology Stack Specification — Living Portfolio
 
-> **Status:** Approved Baseline  
+> **Status:** Target stack specification; installed baseline below is locally verified, future components are not
 > **Classification:** Technical Compatibility & Dependency Matrix  
 > **Related Document:** [System Architecture](./SYSTEM_ARCHITECTURE.md)
 
@@ -62,8 +62,8 @@ flowchart TD
 
 | Category | Package | Version | Status | Compatibility Rationale |
 | :--- | :--- | :--- | :---: | :--- |
-| **Framework** | `next` | `16.4.6` | **Verified** | Official App Router support. Explicitly verified compatible with `@opennextjs/cloudflare` peer dependencies (`>=16.4.5`). |
-| **UI Library** | `react` | `19.3.0` | **Verified** | Next.js 16 default. Full React Server Components and concurrent features. |
+| **Framework** | `next` | `16.4.6` | **Local build verified** | App Router; no OpenNext adapter build was performed. Check the exact peer range for the adapter release selected. |
+| **UI Library** | `react` | `19.3.0` | **Installed** | Paired with installed Next.js; app build and typecheck pass. |
 | **DOM Renderer** | `react-dom` | `19.3.0` | **Verified** | Standard paired release with React 19. |
 | **Styling** | `tailwindcss` | `4.3.3` | **Verified** | High-performance CSS engine using native `@tailwindcss/turbopack` loader. |
 | **Turbopack Loader** | `@tailwindcss/turbopack` | `4.3.3` | **Verified** | Zero-PostCSS integration with Next.js Turbopack compiler. |
@@ -88,8 +88,8 @@ flowchart TD
 | **Code Highlighting**| `Shiki` | Server-rendered syntax highlighting | *Requires Verification* | Shiki supports WebAssembly and edge runtimes. Tested during Phase 11. |
 | **Interactive Nodes**| `React Flow` | Architecture and pipeline diagrams | *High Confidence* | Client-side vector canvas; uses structured JSON node definitions. |
 | **Database ORM** | `Drizzle ORM` | Type-safe SQL builder for D1 | *Verified Concept* | Officially supported Cloudflare D1 driver (`drizzle-orm/d1`) designed specifically for Workers. |
-| **Edge Compute** | Cloudflare Workers | Edge serverless execution | *Verified Concept* | V8 isolate environment managed via OpenNext and Wrangler. |
-| **Database** | Cloudflare D1 | Serverless SQLite relational storage | *Verified Limits* | Native Cloudflare database binding with zero network latency to Worker. |
+| **Edge Compute** | Cloudflare Workers | Edge serverless execution | *Planned; unverified* | Requires an OpenNext/Wrangler compatibility preview. |
+| **Database** | Cloudflare D1 | Serverless SQLite relational storage | *Planned; limits documented* | Binding, migration, query, and failure behavior remain untested. |
 
 ---
 

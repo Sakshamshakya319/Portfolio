@@ -64,41 +64,41 @@ Phase 1 establishes the structural, design, and governance groundwork before fea
 - **Acceptance Criteria:** Full attribute and style definitions for each theme sharing identical semantic data keys.
 
 ### Task 1.6: First-Visit Introduction Storyboard
-- **Status:** Pending
+- **Status:** **Completed (Specification Only)**
 - **Dependencies:** Task 1.5
 - **Scope:** Turn-by-turn storyboard, camera positioning, particle counts, and lighting transitions for the 5-stage "From Thought to Creation" sequence (Imagine, Explore, Build, Evolve, Always Building).
-- **Acceptance Criteria:** State transitions, skip/replay mechanics, and reduced-motion fallback storyboard documented.
+- **Acceptance Criteria:** Research, narrative, five-scene storyboard, state transitions, skip/replay mechanics, persistence, five-theme behavior, responsive and reduced-motion fallbacks, performance limits, JSON models, and conceptual SVG boards documented in `docs/design/intro/`. No production introduction implemented.
 
 ### Task 1.7: Sitemap & Navigation Architecture
-- **Status:** Pending
+- **Status:** **Completed (Specification Only)**
 - **Dependencies:** Task 1.2
-- **Scope:** Comprehensive sitemap covering public routes (`/`, `/about`, `/work`, `/blog`, `/lab`, `/now`, `/changelog`, `/uses`, `/guestbook`, `/contact`, `/resume`) and administrative routes (`/admin/*`).
-- **Acceptance Criteria:** Route map, breadcrumb rules, and Command Palette navigation tree defined.
+- **Scope:** Public/admin sitemap and route inventory, primary/mobile/theme/CMS navigation, six visitor personas and ten journeys, discovery/search/command palette, relationships, URL state, breadcrumbs, loading/error, SEO, accessibility, and performance contracts.
+- **Acceptance Criteria:** 28 Markdown specifications, six JSON registries, twelve SVG concepts, tracker/index updates, and documentation consistency checks in `docs/design/navigation/`. No production routes, UI, packages, or services implemented.
 
 ### Task 1.8: Responsive Design & Accessibility Standards
-- **Status:** Pending
+- **Status:** **Completed (Specification Only)**
 - **Dependencies:** Task 1.4
-- **Scope:** Responsive breakpoint matrix (360px to 1920px+), focus trap rules, ARIA landmark mappings, and WCAG 2.1 AA contrast audit procedures.
-- **Acceptance Criteria:** Complete a11y testing checklist and responsive layout wireframes documented.
+- **Scope:** Responsive/adaptive architecture using existing Tailwind breakpoints and layout tokens, five-axis capability policy, fluid type audit, desktop/tablet/mobile layouts, WCAG 2.2 AA strategy, contrast review, performance and progressive enhancement, CMS/editor contracts.
+- **Acceptance Criteria:** 24 responsive specs, 4 responsive JSON models, 13 accessibility specs, 2 accessibility JSON models, and 14 static SVG concepts in `docs/design/responsive/` and `docs/design/accessibility/`; index/progress updated; no production UI or runtime conformance claim.
 
 ### Task 1.9: Animation & WebGL Technical Architecture
-- **Status:** Pending
+- **Status:** **Completed (Specification Only)**
 - **Dependencies:** Task 1.6
-- **Scope:** Detailed technical architecture for Three.js render loops, shader compilation, GSAP camera binding, Lenis scroll normalization, and device capability tiering.
-- **Acceptance Criteria:** Canvas lifecycle management, memory cleanup protocols, and fallback state machines specified.
+- **Scope:** Proposed rendering stack compatibility, property ownership/lifecycle/scheduling, route-scoped canvas and Next.js boundaries, lattice and particle model, GLSL/uniform/color/theme contracts, motion and scroll integration, intro/home handoff, adaptive quality, resource lifecycle, failure fallback, accessibility, Lab/Journal graphics, performance, bundling, and Cloudflare boundaries.
+- **Acceptance Criteria:** Consolidated architecture library and seven documentation-only JSON models under `docs/design/rendering/`; fourteen conceptual diagrams embedded across Mermaid specs; ADR-009, index, progress, and Task 1.5 WebGL caveat updated; JSON and documentation links checked. No production rendering implementation, package/config/source mutation, or runtime graphics claim.
 
 ### Task 1.10: Phase 1 Final Audit & Verification Gate
-- **Status:** Pending
+- **Status:** Complete with limitations; see [Phase 1 audit](../audits/phase-1/PHASE_1_AUDIT.md).
 - **Dependencies:** Tasks 1.1 through 1.9
 - **Scope:** Comprehensive review of all Phase 1 deliverables, design tokens, architectural contracts, and documentation consistency before initiating Phase 2 application code.
-- **Acceptance Criteria:** Formal sign-off on Phase 1 deliverables; zero open architectural blockers.
+- **Acceptance Criteria:** Audit and traceability complete. **Conditional readiness only:** Task 1.3 awaits user review and OpenNext/Workers compatibility is unverified; no formal full Phase 1 approval or production readiness is claimed.
 
 ---
 
 ## 3. Subsequent Phases Summary (Phases 2 – 14)
 
 - **Phase 2: Application Foundation Verification** — Baseline routing, shared shell layout, error boundaries, and font loading.
-- **Phase 3: Cloudflare Compatibility Verification** — Wrangler configuration, OpenNext dry-run build, edge runtime constraint validation.
+- **Phase 3: Cloudflare Compatibility Verification** — Early local Wrangler/OpenNext compatibility spike before D1, CMS, or creative dependency investment; no deployment.
 - **Phase 4: Database Architecture & D1 Integration** — Drizzle ORM schemas, D1 local emulation, migration scripts, and seed data.
 - **Phase 5: Design System & 5-Theme Engine** — Tailwind v4 CSS variable mapping, theme switcher context, and contrast checks.
 - **Phase 6: Admin Security & Private CMS** — Cloudflare Access guard, JWT verification, Tiptap editor studio, and audit logging.

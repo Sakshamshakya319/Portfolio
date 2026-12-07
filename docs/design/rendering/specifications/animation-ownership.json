@@ -1,0 +1,13 @@
+{
+  "title": "Documentation-only animation property ownership",
+  "status": "proposed",
+  "notes": "Exactly one active authority per property; this model is not runtime configuration.",
+  "owners": [
+    { "target": "simple-ui-transition", "authority": "CSS", "properties": ["opacity", "transform", "color"], "scope": "single-component" },
+    { "target": "complex-ui-presence", "authority": "Motion", "properties": ["opacity", "transform", "layout"], "scope": "single-component" },
+    { "target": "cinematic-dom-sequence", "authority": "GSAP", "properties": ["timeline-owned-dom-properties"], "scope": "intro-or-selected-section" },
+    { "target": "scene-object-and-shader", "authority": "R3F-scene-controller", "properties": ["three-object-transform", "geometry-attributes", "shader-uniforms"], "scope": "scene-owner" },
+    { "target": "document-scroll", "authority": "browser-native", "properties": ["scroll-position"], "scope": "document" },
+    { "target": "optional-smoothed-scroll", "authority": "Lenis", "properties": ["scroll-position"], "scope": "selected-route-only" }
+  ]
+}

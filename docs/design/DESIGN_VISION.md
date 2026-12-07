@@ -45,7 +45,7 @@ flowchart TD
 - ❌ **No Floating Generic 3D Objects:** No floating donuts, bouncy abstract shapes, or non-functional spinning cubes.
 - ❌ **No Excessive Glassmorphism:** Heavy blur filters (`backdrop-blur-2xl`) with low-contrast text are banned due to mobile rendering lag and severe legibility degradation.
 - ❌ **No Uncontrolled Parallax:** Sluggish multi-layer scroll hijacking that disconnects the user from physical scroll mechanics.
-- ❌ **No Inaccessible Color Contrasts:** Low-contrast muted grays that fail WCAG 2.1 AA thresholds.
+- ❌ **No Inaccessible Color Contrasts:** Low-contrast muted grays that fail the WCAG 2.2 AA target.
 
 ---
 

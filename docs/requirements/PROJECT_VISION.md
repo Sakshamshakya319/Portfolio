@@ -1,8 +1,8 @@
 # Project Vision — Living Portfolio
 
-> **Brand Identity:** Always Building  
-> **Classification:** Production-Ready Interactive Portfolio & Private CMS  
-> **Architectural Target:** Cloudflare Free-Tier Edge Infrastructure  
+> **Brand Identity:** Always Building
+> **Classification:** Product Vision (planned; application is currently a scaffold)
+> **Architectural Target:** Cloudflare Workers/OpenNext, subject to a compatibility spike and account-specific cost review
 
 ---
 
@@ -22,7 +22,7 @@ flowchart TD
     A --> C["Creative & Interactive Experience"]
     A --> D["Living Technical Lab & Journal"]
     A --> E["Autonomous Private CMS"]
-    
+
     B --> B1["Authentic Storytelling & Career Milestones"]
     C --> C1["From Thought to Creation Intro & 5 Shared Themes"]
     D --> D1["Interactive Architecture Diagrams & Living Activity"]
@@ -66,9 +66,9 @@ The platform is not a static bundle rebuilt on every edit. A private, zero-trust
 ## 4. Key Constraints and Boundaries
 
 - **Zero Hosting Cost:** Strict operation within Cloudflare free-tier quotas (Workers, D1, Access, Turnstile, Web Analytics).
-- **No Node.js Native Dependencies at Runtime:** Every edge endpoint must be compliant with the V8 Worker runtime via OpenNext.
+- **Worker Runtime Compatibility:** Server dependencies and APIs must be verified against the selected OpenNext/Workers runtime; Workers Node compatibility is a supported subset, not full Node.js.
 - **Client-Server Integrity:** Complete physical separation of administrative logic, database bindings, and public rendering bundles.
-- **Accessibility as a Requirement:** Full WCAG 2.1 AA compliance, keyboard navigation, and reduced-motion support across all experiences.
+- **Accessibility as a Requirement:** WCAG 2.2 AA is the target, with keyboard access and reduced-motion support. Conformance requires rendered application testing.
 
 ---
 

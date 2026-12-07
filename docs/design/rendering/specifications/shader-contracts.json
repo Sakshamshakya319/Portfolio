@@ -1,0 +1,18 @@
+{
+  "title": "Documentation-only shader interface",
+  "status": "proposed",
+  "renderer": "Three.js WebGL2 candidate",
+  "notes": "Uniform schema reference only; no shader source is included or executed.",
+  "uniforms": [
+    { "name": "uTime", "type": "float", "range": "finite scene-local seconds", "update": "active frame only" },
+    { "name": "uDelta", "type": "float", "range": "0..bounded seconds", "update": "active frame only" },
+    { "name": "uProgress", "type": "float", "range": "0..1", "update": "state transition" },
+    { "name": "uState", "type": "int", "range": "declared state enum", "update": "named state change" },
+    { "name": "uTheme", "type": "int", "range": "declared profile enum", "update": "atomic theme snapshot" },
+    { "name": "uQuality", "type": "int", "range": "A/B/C profile enum", "update": "quality policy change" },
+    { "name": "uReducedMotion", "type": "float", "range": "0 or 1", "update": "preference change" },
+    { "name": "uPointer", "type": "vec3", "range": "normalized x/y and active 0 or 1", "update": "coalesced pointer input" },
+    { "name": "uViewport", "type": "vec2", "range": "positive drawing-buffer dimensions", "update": "resize" },
+    { "name": "uAccentLinear", "type": "vec3", "range": "finite Linear-sRGB", "update": "atomic profile snapshot" }
+  ]
+}

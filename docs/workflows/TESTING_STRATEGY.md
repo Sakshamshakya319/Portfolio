@@ -1,8 +1,29 @@
 # Testing & Quality Strategy — Living Portfolio
 
-> **Status:** Approved Baseline  
+> **Status:** Foundation Implemented (Task 2.5); End-to-End & Cloudflare Workers Gates Pending
 > **Quality Gate:** Strict Evidence-Backed Automated Validation  
 > **Related Document:** [Development Workflow](./DEVELOPMENT_WORKFLOW.md)
+
+---
+
+## 0. Implemented Verification Foundation (Task 2.5)
+
+- **Test Runner & Coverage:** `vitest` (`4.1.12`) with `@vitest/coverage-v8` (`4.1.12`), configured in `vitest.config.mts` using the Node.js environment and `@/*` alias resolution.
+- **Directory Layout:**
+  - `tests/unit/` — Unit tests for `Result`, error taxonomy/normalization, validation primitives, route constants/redirect safety, environment configuration, structured logging, and `handleServerError`.
+  - `tests/integration/` — Integration tests for API JSON response contracts (`tests/integration/http/`) and server/client execution boundary invariants (`tests/integration/security/`).
+  - `scripts/smoke-test.mjs` — Cross-platform HTTP smoke verification against the local Next.js production build (`/`, fail-closed `/admin`, and `404` recovery).
+  - `.github/workflows/ci.yml` — Least-privilege GitHub Actions workflow running `next typegen`, `typecheck`, `lint`, `test:coverage`, `build`, and `test:smoke` on `master` pushes and pull requests (local configuration only; not yet executed on GitHub).
+- **npm Scripts:**
+  - `npm run test`: Non-watch Vitest execution.
+  - `npm run test:watch`: Local watch mode.
+  - `npm run test:coverage`: V8 coverage report across implemented shared utilities (`config`, `constants`, `lib`, `server`, `types/result.ts`).
+  - `npm run test:smoke`: Local HTTP smoke verification (requires prior `npm run build`).
+  - `npm run verify`: Runs `typecheck`, `lint`, `test:coverage`, `build`, and `test:smoke` sequentially.
+- **Mocking Boundaries & Limitations:**
+  - Server tests scope mocks for `"server-only"` and `"next/navigation"` (`unstable_rethrow`) strictly inside server-specific test files; runtime-neutral tests do not mock `"server-only"`.
+  - Mocked unit tests verify call order and normalization only; they do not prove production Next.js server-only enforcement or Cloudflare Workers compatibility. Real Next.js boundary enforcement is verified by `npm run build` and `npm run test:smoke`.
+  - Browser rendering, Playwright E2E, OpenNext builds, Wrangler execution, and Cloudflare D1 migrations remain unimplemented until Phase 3+.
 
 ---
 
@@ -23,7 +44,7 @@ flowchart TD
 
     subgraph Layer3["3. End-to-End & Browser Automation (Playwright)"]
         RouteTests["Route & Navigation Tests (Public and protected paths)"]
-        A11yTests["Automated Accessibility Tests (axe-core / WCAG 2.1 AA)"]
+        A11yTests["Automated Accessibility Tests (axe-core / WCAG 2.2 AA target)"]
         ThemeTests["5-Theme Switcher & CSS Token Verification"]
         MotionTests["Reduced Motion & Fallback Verification"]
     end
@@ -54,7 +75,7 @@ The following thresholds represent engineering quality gates enforced prior to p
 | **Interaction to Next Paint (INP)**| `<= 200ms` for all interactive widgets | Synthetic user interaction stress tests |
 | **Cumulative Layout Shift (CLS)** | `<= 0.1` during page load and theme switch | Layout shift tracking in Playwright |
 | **Creative Frame Rate** | `60 FPS` on GPU; graceful degradation | WebGL frame profiling |
-| **Accessibility (a11y)** | Strict **WCAG 2.1 Level AA** compliance | Automated axe-core audits and keyboard navigation walkthroughs |
+| **Accessibility (a11y)** | **WCAG 2.2 Level AA target**; report findings until implemented UI is tested | Automated axe-core audits plus manual keyboard and assistive technology review |
 | **Reduced Motion** | Zero long-running animations when active | Playwright test with `emulateMedia({ reducedMotion: 'reduce' })` |
 | **Security Gates** | `0 high/critical vulnerabilities` | `npm audit` and `/sca-audit` scans |
 
@@ -73,7 +94,7 @@ The following thresholds represent engineering quality gates enforced prior to p
 
 ### 3.3. Cloudflare Worker Edge Runtime Testing
 1. Verify that server-side endpoints execute cleanly inside the Cloudflare Workers execution environment using Wrangler local emulation (`wrangler dev`).
-2. Confirm that zero Node.js native API imports (`node:fs`, `node:child_process`) leak into compiled server chunks.
+2. Verify all server APIs and transitive dependencies against the exact OpenNext/Workers runtime with a local Wrangler preview; do not use a blanket Node.js API ban as a substitute for runtime testing.
 
 ---
 

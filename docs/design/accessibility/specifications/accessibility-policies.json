@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "status": "proposed-documentation-only",
+  "target": "WCAG 2.2 Level AA; no conformance claim",
+  "projectPolicies": {
+    "importantControlTargetCssPx": 44,
+    "wcag22AaTargetSizeMinimumCssPx": 24,
+    "textContrastNormal": 4.5,
+    "textContrastLarge": 3,
+    "nonTextContrast": 3,
+    "reflowWidthCssPx": 320,
+    "reflowHeightCssPx": 256,
+    "textResizePercent": 200,
+    "zoomEquivalentPercent": 400
+  },
+  "motion": {"systemReducedMotionOverridesDecorativeMotion":true,"focusThemeDecorativeWebgl":false,"contentGatedByAnimation":false},
+  "semantics": {"nativeHtmlFirst":true,"skipToMain":true,"publicAndAdminAudited":true,"fiveThemesSameSemantics":true},
+  "limits": ["automated tools do not establish conformance","design specification is not runtime evidence","44px is a project target, not WCAG 2.2 AA minimum"]
+}

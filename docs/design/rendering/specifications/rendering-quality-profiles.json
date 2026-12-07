@@ -1,0 +1,11 @@
+{
+  "title": "Documentation-only rendering quality profiles",
+  "status": "provisional-not-calibrated",
+  "notes": "Profile names describe policy tiers, not device identity. Numeric budgets await implementation profiling.",
+  "profiles": [
+    { "id": "A", "intent": "full approved detail", "continuousMotion": "only while visible and eligible", "postProcessing": "only if specifically budgeted", "particleDetail": "candidate-high" },
+    { "id": "B", "intent": "reduced secondary detail", "continuousMotion": "bounded and eligible", "postProcessing": "off by default", "particleDetail": "candidate-medium" },
+    { "id": "C", "intent": "minimal/static fallback", "continuousMotion": "off or very short state transition", "postProcessing": "off", "particleDetail": "candidate-low-or-none" }
+  ],
+  "overrides": { "focus": "no-decorative-webgl", "reducedMotion": "no-decorative-continuous-motion", "unsupported": "static-fallback", "hidden": "suspended" }
+}

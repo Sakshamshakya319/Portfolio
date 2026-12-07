@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "status": "proposed",
+  "authorization": "Cloudflare Access plus independent server-side application authorization on every page, action, and API",
+  "routes": [
+    {"path":"/admin","id":"dashboard","phase":6},
+    {"path":"/admin/projects","id":"projects","phase":10},
+    {"path":"/admin/projects/new","id":"project-new","phase":10},
+    {"path":"/admin/projects/[id]/edit","id":"project-edit","phase":10},
+    {"path":"/admin/journal","id":"journal","phase":11},
+    {"path":"/admin/journal/new","id":"journal-new","phase":11},
+    {"path":"/admin/journal/[id]/edit","id":"journal-edit","phase":11},
+    {"path":"/admin/experiments","id":"experiments","phase":12},
+    {"path":"/admin/experiments/new","id":"experiment-new","phase":12},
+    {"path":"/admin/experiments/[id]/edit","id":"experiment-edit","phase":12},
+    {"path":"/admin/architecture","id":"architecture","phase":10},
+    {"path":"/admin/activity","id":"activity","phase":12},
+    {"path":"/admin/profile","id":"profile","phase":7},
+    {"path":"/admin/media","id":"media","phase":6},
+    {"path":"/admin/inbox","id":"inbox","phase":6},
+    {"path":"/admin/guestbook","id":"guestbook","phase":12},
+    {"path":"/admin/analytics","id":"analytics","phase":13},
+    {"path":"/admin/seo","id":"seo","phase":13},
+    {"path":"/admin/appearance","id":"appearance","phase":5},
+    {"path":"/admin/settings","id":"settings","phase":6,"tabs":["general","audit"]}
+  ]
+}

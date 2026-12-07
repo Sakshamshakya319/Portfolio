@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" style="background:#FBF9F5; font-family:'Newsreader', Georgia, serif;">
+  <!-- Canvas Warm Ivory Paper Base -->
+  <rect width="1440" height="900" fill="#FBF9F5" />
+  
+  <!-- Subtle Architectural Paper Margin Guidelines -->
+  <line x1="160" y1="0" x2="160" y2="900" stroke="#DDD5C3" stroke-width="0.75" stroke-dasharray="2 4" />
+  <line x1="1280" y1="0" x2="1280" y2="900" stroke="#DDD5C3" stroke-width="0.75" stroke-dasharray="2 4" />
+
+  <!-- Background Terracotta Ink Geometry Representation -->
+  <g opacity="0.35" transform="translate(1050, 320) scale(0.9)">
+    <polygon points="0,-140 120,-50 120,90 0,160 -120,90 -120,-50" fill="none" stroke="#a73a00" stroke-width="1.0" />
+    <circle cx="0" cy="10" r="110" fill="none" stroke="#a73a00" stroke-width="0.5" stroke-dasharray="4 6" />
+    <line x1="-120" y1="-50" x2="120" y2="90" stroke="#a73a00" stroke-width="0.5" />
+    <circle cx="0" cy="10" r="4" fill="#a73a00" />
+  </g>
+
+  <!-- Editorial Top Masthead Bar -->
+  <g transform="translate(160, 40)">
+    <text x="0" y="24" fill="#141312" font-size="14" font-family="'Space Grotesk', sans-serif" font-weight="700" letter-spacing="0.1em">ALWAYS BUILDING / VOL. 2026</text>
+    <text x="460" y="24" fill="#6C6457" font-size="13" font-family="'Inter', sans-serif">Essays</text>
+    <text x="540" y="24" fill="#6C6457" font-size="13" font-family="'Inter', sans-serif">Architecture</text>
+    <text x="660" y="24" fill="#6C6457" font-size="13" font-family="'Inter', sans-serif">Selected Works</text>
+    <text x="790" y="24" fill="#6C6457" font-size="13" font-family="'Inter', sans-serif">Monographs</text>
+    <!-- Theme Pill -->
+    <rect x="980" y="6" width="130" height="28" rx="2" fill="#F2EDE2" stroke="#C8BEA8" stroke-width="1" />
+    <circle cx="994" cy="20" r="4" fill="#a73a00" />
+    <text x="1006" y="24" fill="#141312" font-size="11" font-family="'Inter', sans-serif" font-weight="600">Canvas ▾</text>
+    <line x1="0" y1="46" x2="1120" y2="46" stroke="#141312" stroke-width="1.5" />
+  </g>
+
+  <!-- Broadside Editorial Headline (Chapter 01) -->
+  <g transform="translate(160, 160)">
+    <text x="0" y="0" fill="#a73a00" font-size="11" font-family="'JetBrains Mono', monospace" letter-spacing="0.15em">CHAPTER I. — THE PHILOSOPHY OF CONTINUOUS CREATION</text>
+    <text x="0" y="64" fill="#141312" font-size="56" font-weight="600" letter-spacing="-0.025em">The Architectural Living Archive.</text>
+    <text x="0" y="115" fill="#3E3932" font-size="22" font-style="italic">Engineering systems with structural honesty, tactile materiality, and literary care.</text>
+    <line x1="0" y1="140" x2="820" y2="140" stroke="#DDD5C3" stroke-width="1" />
+    
+    <!-- Editorial Paragraph with Drop Cap -->
+    <g transform="translate(0, 165)">
+      <text x="0" y="52" fill="#a73a00" font-size="64" font-weight="600">W</text>
+      <text x="64" y="24" fill="#141312" font-size="17" line-height="1.7">e build software not as disposable digital artifacts, but as living architecture.</text>
+      <text x="64" y="52" fill="#141312" font-size="17" line-height="1.7">Every distributed consensus model, procedural shader, and journal entry forms part of an enduring</text>
+      <text x="0" y="80" fill="#141312" font-size="17" line-height="1.7">personal intellectual repository published continuously from the edge.</text>
+    </g>
+  </g>
+
+  <!-- Chapter 03: Digital Journal Centerpiece Preview -->
+  <g transform="translate(160, 480)">
+    <text x="0" y="0" fill="#a73a00" font-size="11" font-family="'JetBrains Mono', monospace" letter-spacing="0.15em">CHAPTER III. — RECENT DISPATCHES &amp; ESSAYS</text>
+    <line x1="0" y1="15" x2="1120" y2="15" stroke="#141312" stroke-width="1" />
+    
+    <!-- Essay Card 1 -->
+    <g transform="translate(0, 40)">
+      <rect width="530" height="260" rx="2" fill="#F2EDE2" stroke="#DDD5C3" stroke-width="1" />
+      <text x="32" y="36" fill="#a73a00" font-size="11" font-family="'JetBrains Mono', monospace">ESSAY #42 / DISTRIBUTED SYSTEMS</text>
+      <text x="32" y="74" fill="#141312" font-size="24" font-weight="600">Consensus Mechanics on Cloudflare D1</text>
+      <text x="32" y="110" fill="#3E3932" font-size="15" font-family="'Inter', sans-serif">An architectural evaluation of SQLite consensus at the edge with zero egress overhead.</text>
+      <text x="32" y="225" fill="#6C6457" font-size="12" font-family="'JetBrains Mono', monospace">PUBLISHED 2026-11-25 — 8 MIN READ</text>
+    </g>
+
+    <!-- Essay Card 2 -->
+    <g transform="translate(570, 40)">
+      <rect width="550" height="260" rx="2" fill="#F2EDE2" stroke="#DDD5C3" stroke-width="1" />
+      <text x="32" y="36" fill="#a73a00" font-size="11" font-family="'JetBrains Mono', monospace">ESSAY #41 / CREATIVE CODING</text>
+      <text x="32" y="74" fill="#141312" font-size="24" font-weight="600">Procedural Lattice Mathematics</text>
+      <text x="32" y="110" fill="#3E3932" font-size="15" font-family="'Inter', sans-serif">Deriving icosahedron subdivisions and dual mesh wireframes using GLSL shaders.</text>
+      <text x="32" y="225" fill="#6C6457" font-size="12" font-family="'JetBrains Mono', monospace">PUBLISHED 2026-11-18 — 12 MIN READ</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "status": "design-scenarios-not-analytics",
+  "journeys": [
+    {"id":"first-time","entry":"/","success":"understand portfolio and reach a destination","intro":"eligible only; skippable; never blocks content"},
+    {"id":"recruiter","entry":["/","/resume"],"success":"review experience, project evidence, and contact"},
+    {"id":"technical-interviewer","entry":"/work","success":"follow project architecture and rationale"},
+    {"id":"journal-reader","entry":"/blog/[slug]","success":"read directly linked article and related published work"},
+    {"id":"lab-explorer","entry":"/lab","success":"understand experiment before opting into demo"},
+    {"id":"returning-visitor","entry":"any public route","success":"restore valid preferences and find recent content"},
+    {"id":"theme-explorer","entry":"theme selector","success":"change presentation while preserving route and state"},
+    {"id":"command-palette","entry":"visible search or Ctrl/Cmd+K","success":"reach allowlisted route, theme, or published result"},
+    {"id":"contact","entry":["/contact","contextual link"],"success":"submit safely or use an approved contact method"},
+    {"id":"admin-publish","entry":"authorized /admin","success":"publish content with an audit entry and public refresh"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Documentation-only theme material profiles",
+  "status": "proposed",
+  "notes": "Color values must resolve from existing design tokens; placeholders below are semantic roles, not literal production colors.",
+  "profiles": [
+    { "id": "obsidian", "surface": "theme-token-surface", "structure": "silver-neutral", "accent": "theme-token-signature", "scene": "identity" },
+    { "id": "canvas", "surface": "theme-token-paper", "structure": "ink-neutral", "accent": "warm-restrained", "scene": "editorial" },
+    { "id": "terminal", "surface": "theme-token-dark", "structure": "phosphor-restrained", "accent": "theme-token-terminal", "scene": "technical" },
+    { "id": "blueprint", "surface": "theme-token-blueprint", "structure": "technical-line", "accent": "theme-token-blueprint-accent", "scene": "technical" },
+    { "id": "focus", "surface": "theme-token-focus", "structure": "static-css-or-svg", "accent": "theme-token-focus-accent", "scene": "static-only", "webgl": false }
+  ],
+  "pipeline": ["theme-token-resolution", "sRGB-input", "Linear-sRGB-working-space", "single-output-conversion"]
+}
