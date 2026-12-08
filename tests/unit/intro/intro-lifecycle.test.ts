@@ -446,8 +446,8 @@ describe("Always-on intro state machine, eligibility, and document lifecycle con
       },
     } as unknown as Document;
     expect(readActiveThemeName(fakeDoc, null)).toBe("blueprint");
-    expect(readActiveThemeName(null, createMemoryStorage({ [THEME_PREFERENCE_STORAGE_KEY]: "canvas" }))).toBe("canvas");
-    expect(readActiveThemeName(null, null)).toBe("obsidian");
+    expect(readActiveThemeName(null, createMemoryStorage({ [THEME_PREFERENCE_STORAGE_KEY]: "obsidian" }))).toBe("obsidian");
+    expect(readActiveThemeName(null, null)).toBe("canvas");
 
     const fakeWin = {
       matchMedia: () => ({ matches: true }),

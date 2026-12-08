@@ -18,7 +18,7 @@ export default function ContactPage() {
           className="archive-grid-surface pointer-events-none absolute inset-0"
         />
         <div className="editorial-container relative space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-hover">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">
             Contact
           </p>
           <h1 className="text-section-heading max-w-4xl text-text-primary sm:text-5xl">
@@ -33,10 +33,10 @@ export default function ContactPage() {
       <section className="py-12 sm:py-16">
         <div className="editorial-container grid gap-8 lg:grid-cols-12">
           <div className="space-y-6 rounded-sm border border-border-subtle bg-bg-surface p-6 sm:p-8 lg:col-span-7">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-emerald-300">
+            <div className="inline-flex items-center gap-2 rounded-sm border border-status-success-border bg-status-success-bg px-3 py-1 text-xs font-medium text-status-success">
               <span
                 aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-emerald-400"
+                className="h-2 w-2 rounded-full bg-status-success"
               />
               <span>{AUTHOR_PROFILE.contactGuidance.availabilityTitle}</span>
             </div>
@@ -78,13 +78,13 @@ export default function ContactPage() {
               </h2>
               <div className="flex flex-col gap-2">
                 <Link
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-accent-hover hover:text-text-primary"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-accent-primary hover:text-accent-hover"
                   href={IMPLEMENTED_PUBLIC_ROUTES.work}
                 >
                   Review Selected Case Studies →
                 </Link>
                 <Link
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-accent-hover hover:text-text-primary"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-accent-primary hover:text-accent-hover"
                   href={IMPLEMENTED_PUBLIC_ROUTES.resume}
                 >
                   Open Printable Résumé →

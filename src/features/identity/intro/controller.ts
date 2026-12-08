@@ -99,7 +99,7 @@ export class IntroController {
   private state: IntroLifecycleState = "uninitialized";
   private elapsedMs = 0;
   private reducedMotion = false;
-  private activeTheme = "obsidian";
+  private activeTheme = "canvas";
   private eligibilityReason: IntroControllerSnapshot["eligibilityReason"] = null;
   private generation = 0;
   private disposed = false;
@@ -290,7 +290,7 @@ export class IntroController {
       this.reducedMotion = input.prefersReducedMotion;
     }
     if (input.activeTheme !== undefined) {
-      this.activeTheme = input.activeTheme.trim().toLowerCase() || "obsidian";
+      this.activeTheme = input.activeTheme.trim().toLowerCase() || "canvas";
     }
 
     const shouldCancelMotion = this.reducedMotion || this.activeTheme === "focus";

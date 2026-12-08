@@ -18,7 +18,7 @@ export default function AboutPage() {
           className="archive-grid-surface pointer-events-none absolute inset-0"
         />
         <div className="editorial-container relative space-y-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-hover">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">
             About
           </p>
           <h1 className="text-section-heading max-w-4xl text-text-primary sm:text-5xl">
@@ -31,7 +31,7 @@ export default function AboutPage() {
           </div>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
-              className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent-primary px-5 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-accent-hover"
+              className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent-primary px-5 py-2.5 text-sm font-medium text-text-on-accent transition-colors hover:bg-accent-hover"
               href={IMPLEMENTED_PUBLIC_ROUTES.work}
             >
               Explore My Work
@@ -49,7 +49,7 @@ export default function AboutPage() {
       <section aria-labelledby="principles-title" className="py-14 sm:py-18">
         <div className="editorial-container space-y-8">
           <div className="max-w-2xl space-y-1.5">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-hover">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">
               Engineering Principles
             </p>
             <h2
@@ -75,10 +75,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="capabilities-title" className="bg-bg-surface/30 py-14 sm:py-18">
+      <section aria-labelledby="capabilities-title" className="bg-bg-sunken/55 py-14 sm:py-18">
         <div className="editorial-container space-y-8">
           <div className="max-w-2xl space-y-1.5">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-hover">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">
               Capabilities
             </p>
             <h2

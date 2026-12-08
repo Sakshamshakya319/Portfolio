@@ -18,7 +18,7 @@ const INITIAL_SSR_SNAPSHOT: IntroControllerSnapshot = {
   progress: 0,
   isVisible: false,
   reducedMotion: false,
-  activeTheme: "obsidian",
+  activeTheme: "canvas",
   eligibilityReason: null,
 };
 
@@ -255,8 +255,8 @@ export function IntroExperienceGate() {
                 aria-hidden="true"
                 className="relative flex h-24 w-24 items-center justify-center"
               >
-                <span className="absolute inset-0 rounded-full border border-accent-primary/25 motion-safe:animate-ping" />
-                <span className="h-3.5 w-3.5 rounded-full bg-text-primary shadow-[0_0_28px_var(--color-accent-primary)]" />
+                <span className="absolute inset-0 rounded-full border border-accent-graphic/35 motion-safe:animate-ping" />
+                <span className="h-3.5 w-3.5 rounded-full bg-text-primary shadow-[0_0_24px_var(--color-accent-graphic)]" />
               </div>
             </div>
           ) : null}
@@ -281,7 +281,7 @@ export function IntroExperienceGate() {
           {showIdentityTransition && !isBackdropExiting ? (
             <div className="grid w-full max-w-[960px] items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="space-y-4 text-center lg:col-span-6 lg:text-left">
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-hover">
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-primary">
                   From Thought to Creation
                 </p>
                 <p className="font-display text-4xl font-bold tracking-tight text-text-primary sm:text-5xl">

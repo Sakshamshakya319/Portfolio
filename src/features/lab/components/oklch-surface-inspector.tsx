@@ -42,7 +42,7 @@ const SURFACE_TIERS: readonly SurfaceTier[] = [
 ];
 
 /**
- * Interactive inspector for the Obsidian OKLCH surface hierarchy and type scale.
+ * Interactive inspector for the Canvas & Obsidian semantic surface hierarchy and type scale.
  */
 export function OklchSurfaceInspector() {
   const [selectedTier, setSelectedTier] = useState<SurfaceTier>(SURFACE_TIERS[2]);
@@ -59,7 +59,7 @@ export function OklchSurfaceInspector() {
               aria-pressed={active}
               className={`min-h-11 rounded-sm border px-4 py-2 text-sm font-medium transition-colors ${
                 active
-                  ? "border-accent-primary bg-accent-muted text-text-primary"
+                  ? "border-accent-primary bg-accent-primary text-text-on-accent"
                   : "border-border-default bg-bg-base text-text-secondary hover:text-text-primary"
               }`}
               onClick={() => setSelectedTier(tier)}
@@ -75,7 +75,7 @@ export function OklchSurfaceInspector() {
         className={`space-y-4 rounded-sm border border-border-default p-6 transition-colors ${selectedTier.className}`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono text-xs text-accent-hover">{selectedTier.token}</span>
+          <span className="font-mono text-xs text-accent-primary">{selectedTier.token}</span>
           <span className="text-xs text-text-tertiary">{selectedTier.label} Tier</span>
         </div>
 

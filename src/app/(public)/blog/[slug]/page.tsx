@@ -56,7 +56,7 @@ export default async function BlogArticlePage({ params }: Props) {
           </Link>
 
           <div className="flex flex-wrap items-center gap-2 text-xs text-text-tertiary">
-            <span className="font-semibold uppercase tracking-wider text-accent-hover">
+            <span className="font-semibold uppercase tracking-wider text-accent-primary">
               {article.topic}
             </span>
             <span aria-hidden="true">·</span>
@@ -85,7 +85,7 @@ export default async function BlogArticlePage({ params }: Props) {
                 {article.sections.map((section) => (
                   <li key={section.id}>
                     <a
-                      className="inline-flex min-h-10 items-center text-text-secondary transition-colors hover:text-accent-hover"
+                      className="inline-flex min-h-10 items-center text-text-secondary transition-colors hover:text-accent-primary"
                       href={`#${section.id}`}
                     >
                       {section.heading}

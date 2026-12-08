@@ -10,7 +10,7 @@ export const siteConfig = {
   description:
     "Personal software engineering portfolio, case studies, technical essays, and interactive experiments by Saksham Shakya — Always Building.",
   defaultLocale: "en",
-  defaultExperience: "obsidian",
+  defaultExperience: "canvas",
   copyrightYear: 2026,
   routes: {
     home: IMPLEMENTED_PUBLIC_ROUTES.home,

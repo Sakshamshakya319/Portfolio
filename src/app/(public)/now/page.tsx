@@ -18,7 +18,7 @@ export default function NowPage() {
           className="archive-grid-surface pointer-events-none absolute inset-0"
         />
         <div className="editorial-container relative space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-hover">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">
             Now
           </p>
           <h1 className="text-section-heading max-w-4xl text-text-primary sm:text-5xl">
@@ -38,7 +38,7 @@ export default function NowPage() {
                 key={focus.title}
                 className="space-y-2.5 border-t border-border-default pt-5"
               >
-                <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-accent-hover">
+                <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-accent-primary">
                   {focus.category}
                 </span>
                 <h2 className="font-display text-xl font-semibold text-text-primary">
@@ -53,7 +53,7 @@ export default function NowPage() {
 
           <div className="flex flex-wrap gap-4 border-t border-border-subtle pt-8">
             <Link
-              className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent-primary px-5 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-accent-hover"
+              className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent-primary px-5 py-2.5 text-sm font-medium text-text-on-accent transition-colors hover:bg-accent-hover"
               href={IMPLEMENTED_PUBLIC_ROUTES.work}
             >
               View Selected Work

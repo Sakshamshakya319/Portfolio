@@ -58,7 +58,7 @@ export default async function LabExperimentPage({ params }: Props) {
             <span
               className={`rounded-sm border px-2.5 py-0.5 font-medium ${
                 experiment.status === "Interactive"
-                  ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                  ? "border-status-success-border bg-status-success-bg text-status-success"
                   : "border-border-subtle bg-bg-surface text-text-tertiary"
               }`}
             >

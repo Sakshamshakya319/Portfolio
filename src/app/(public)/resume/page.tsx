@@ -30,7 +30,7 @@ export default function ResumePage() {
 
         <article className="print-document mx-auto max-w-[980px] space-y-10 rounded-sm border border-border-subtle bg-bg-surface p-6 sm:p-10">
           <header className="space-y-3 border-b border-border-subtle pb-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-hover">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">
               {AUTHOR_PROFILE.brand}
             </p>
             <h1 className="font-display text-3xl font-semibold tracking-tight text-text-primary sm:text-4xl">
@@ -74,7 +74,7 @@ export default function ResumePage() {
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h3 className="font-display text-lg font-semibold text-text-primary">
                       <Link
-                        className="hover:text-accent-hover"
+                        className="hover:text-accent-primary"
                         href={buildProjectDetailPath(project.slug)}
                       >
                         {project.title}

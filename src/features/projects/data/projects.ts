@@ -157,7 +157,7 @@ export const PORTFOLIO_PROJECTS: readonly ProjectRecord[] = [
     timeframe: "Ongoing · 2026",
     previewImage: "/images/projects/living-portfolio-preview.jpg",
     previewAlt:
-      "Living Portfolio dark editorial interface displaying Saksham Shakya's hero typography and interactive Polyhedral Lattice.",
+      "Living Portfolio Canvas editorial interface displaying Saksham Shakya's hero typography and interactive 3D Polyhedral Lattice.",
     previewCaption: "Live Application Interface (sakshamshakya.in)",
     summary:
       "Living Portfolio is the engineering platform powering this website. Every architectural choice balances creative expression — an automatic Apple-Hello-inspired SVG intro and interactive Polyhedral Lattice — with strict production discipline: fail-closed /admin security, edge Worker compatibility, and full automated verification.",

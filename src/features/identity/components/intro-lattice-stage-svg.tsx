@@ -30,7 +30,7 @@ export function IntroLatticeStageSvg({
   return (
     <svg
       aria-hidden="true"
-      className="h-auto w-full max-w-[300px] text-accent-primary sm:max-w-[340px]"
+      className="h-auto w-full max-w-[300px] text-accent-graphic sm:max-w-[340px]"
       fill="none"
       viewBox="0 0 360 360"
     >
@@ -100,7 +100,8 @@ export function IntroLatticeStageSvg({
         fill={showFullLattice ? "url(#intro-facet-fill)" : "none"}
         opacity={showCoordinateField ? 0.85 : 0}
         points="180,44 294,108 294,252 180,316 66,252 66,108"
-        stroke="currentColor"
+        stroke="var(--color-text-primary)"
+        strokeOpacity="0.68"
         strokeWidth="1.25"
       />
 
@@ -159,9 +160,9 @@ export function IntroLatticeStageSvg({
       {/* Coordinate perimeter vertices */}
       <g
         className={reducedMotion ? undefined : "transition-opacity duration-300"}
-        fill="var(--color-text-primary)"
+        fill="var(--color-bg-surface)"
         opacity={showCoordinateField ? 1 : 0}
-        stroke="currentColor"
+        stroke="var(--color-text-primary)"
         strokeWidth="1.5"
       >
         <circle cx="180" cy="44" r="3.5" />

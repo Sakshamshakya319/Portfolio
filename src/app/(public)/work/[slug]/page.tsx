@@ -61,7 +61,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
             <div className="space-y-4 lg:col-span-8">
               <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
-                <span className="text-accent-hover">{project.category}</span>
+                <span className="text-accent-primary">{project.category}</span>
                 <span aria-hidden="true" className="text-text-muted">
                   ·
                 </span>
@@ -102,7 +102,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       <section className="py-12 sm:py-16">
         <div className="editorial-container grid gap-10 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-8">
-            <div className="overflow-hidden rounded-sm border border-border-subtle">
+            <div>
               <ProjectPreviewArtwork priority project={project} />
             </div>
 
@@ -211,7 +211,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="related-projects-title" className="bg-bg-surface/30 py-12 sm:py-16">
+      <section aria-labelledby="related-projects-title" className="bg-bg-sunken/55 py-12 sm:py-16">
         <div className="editorial-container space-y-6">
           <h2
             className="font-display text-2xl font-semibold text-text-primary"
@@ -226,7 +226,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 className="rounded-sm border border-border-subtle bg-bg-base p-6 transition-colors hover:border-border-strong"
                 href={buildProjectDetailPath(item.slug)}
               >
-                <span className="text-xs font-medium text-accent-hover">{item.category}</span>
+                <span className="text-xs font-medium text-accent-primary">{item.category}</span>
                 <h3 className="mt-1.5 font-display text-xl font-semibold text-text-primary">
                   {item.title}
                 </h3>

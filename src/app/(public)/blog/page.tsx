@@ -23,7 +23,7 @@ export default function BlogPage() {
           className="archive-grid-surface pointer-events-none absolute inset-0"
         />
         <div className="editorial-container relative space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-hover">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">
             Digital Journal
           </p>
           <h1 className="text-section-heading max-w-4xl text-text-primary sm:text-5xl">
@@ -40,7 +40,7 @@ export default function BlogPage() {
           {articles.map((article) => (
             <article key={article.slug} className="grid gap-4 py-8 md:grid-cols-12 md:items-start">
               <div className="space-y-1 text-xs text-text-tertiary md:col-span-3">
-                <p className="font-semibold uppercase tracking-wider text-accent-hover">
+                <p className="font-semibold uppercase tracking-wider text-accent-primary">
                   {article.topic}
                 </p>
                 <p>{article.publishedLabel}</p>
@@ -50,7 +50,7 @@ export default function BlogPage() {
               <div className="space-y-3 md:col-span-9">
                 <h2 className="font-display text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
                   <Link
-                    className="transition-colors hover:text-accent-hover"
+                    className="transition-colors hover:text-accent-primary"
                     href={buildJournalArticlePath(article.slug)}
                   >
                     {article.title}
@@ -60,7 +60,7 @@ export default function BlogPage() {
                   {article.summary}
                 </p>
                 <Link
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-accent-hover transition-colors hover:text-text-primary"
+                  className="inline-flex min-h-11 items-center text-sm font-medium text-accent-primary transition-colors hover:text-accent-hover"
                   href={buildJournalArticlePath(article.slug)}
                 >
                   Read essay →

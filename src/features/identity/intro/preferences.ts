@@ -59,7 +59,7 @@ export function readActiveThemeName(
     }
   }
 
-  return "obsidian";
+  return "canvas";
 }
 
 /**

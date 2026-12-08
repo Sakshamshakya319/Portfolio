@@ -93,22 +93,20 @@ export function PolyhedralLatticeSvg() {
   return (
     <div
       aria-hidden="true"
-      className="relative flex w-full max-w-[260px] items-center justify-center select-none sm:max-w-[340px] lg:max-w-[440px]"
+      className="relative flex w-full max-w-[290px] items-center justify-center select-none sm:max-w-[360px] lg:max-w-[440px]"
       onPointerLeave={resetTilt}
       onPointerMove={handlePointerMove}
     >
-      <div className="pointer-events-none absolute inset-6 rounded-full bg-accent-primary/12 blur-3xl" />
-
       <svg
-        className="lattice-ambient-float relative h-auto w-full text-accent-primary transition-transform duration-300 ease-out"
+        className="lattice-ambient-float relative h-auto w-full text-text-primary transition-transform duration-300 ease-out"
         fill="none"
         viewBox="0 0 400 400"
       >
         <defs>
           <radialGradient id="hero-lattice-halo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="currentColor" stopOpacity="0.22" />
-            <stop offset="65%" stopColor="currentColor" stopOpacity="0.05" />
-            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--color-accent-graphic)" stopOpacity="0.14" />
+            <stop offset="65%" stopColor="var(--color-accent-graphic)" stopOpacity="0.03" />
+            <stop offset="100%" stopColor="var(--color-accent-graphic)" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -118,35 +116,35 @@ export function PolyhedralLatticeSvg() {
           cx="200"
           cy="200"
           r="156"
-          stroke="currentColor"
+          stroke="var(--color-border-strong)"
           strokeDasharray="2 8"
-          strokeOpacity="0.24"
+          strokeOpacity="0.45"
           strokeWidth="1"
         />
         <circle
           cx="200"
           cy="200"
           r="108"
-          stroke="currentColor"
-          strokeOpacity="0.14"
+          stroke="var(--color-border-default)"
+          strokeOpacity="0.55"
           strokeWidth="1"
         />
 
         {/* Illuminated inner core facet */}
         <polygon
-          fill="currentColor"
-          fillOpacity="0.11"
+          fill="var(--color-accent-graphic)"
+          fillOpacity="0.1"
           points={`${projected[2].x.toFixed(1)},${projected[2].y.toFixed(1)} ${projected[3].x.toFixed(1)},${projected[3].y.toFixed(1)} ${projected[5].x.toFixed(1)},${projected[5].y.toFixed(1)}`}
-          stroke="currentColor"
+          stroke="var(--color-accent-graphic)"
           strokeOpacity="0.72"
           strokeWidth="1.25"
         />
         <polygon
-          fill="currentColor"
-          fillOpacity="0.06"
+          fill="var(--color-accent-graphic)"
+          fillOpacity="0.05"
           points={`${projected[0].x.toFixed(1)},${projected[0].y.toFixed(1)} ${projected[2].x.toFixed(1)},${projected[2].y.toFixed(1)} ${projected[3].x.toFixed(1)},${projected[3].y.toFixed(1)}`}
-          stroke="currentColor"
-          strokeOpacity="0.48"
+          stroke="var(--color-border-strong)"
+          strokeOpacity="0.55"
           strokeWidth="1"
         />
 
@@ -155,7 +153,7 @@ export function PolyhedralLatticeSvg() {
           const va = projected[a];
           const vb = projected[b];
           const depth = (va.depth + vb.depth) / 2;
-          const opacity = Math.max(0.24, Math.min(0.95, 0.56 + depth * 0.28));
+          const opacity = Math.max(0.28, Math.min(0.92, 0.54 + depth * 0.28));
 
           return (
             <line
@@ -177,10 +175,10 @@ export function PolyhedralLatticeSvg() {
             key={index}
             cx={pt.x.toFixed(1)}
             cy={pt.y.toFixed(1)}
-            fill="var(--color-text-primary)"
-            r={pt.depth > 0.2 ? "3.8" : "2.8"}
-            stroke="currentColor"
-            strokeWidth="1.4"
+            fill="var(--color-bg-surface)"
+            r={pt.depth > 0.2 ? "4" : "2.8"}
+            stroke={index % 3 === 0 ? "var(--color-accent-graphic)" : "currentColor"}
+            strokeWidth="1.5"
           />
         ))}
       </svg>

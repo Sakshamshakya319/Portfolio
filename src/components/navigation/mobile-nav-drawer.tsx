@@ -57,7 +57,7 @@ export function MobileNavDrawer() {
 
       {isOpen ? (
         <div
-          className="absolute inset-x-0 top-full z-40 border-b border-border-default bg-bg-base px-4 py-4 shadow-2xl sm:px-6"
+          className="editorial-card-shadow absolute inset-x-0 top-full z-40 border-b border-border-default bg-bg-surface px-4 py-4 sm:px-6"
           id={panelId}
         >
           <ul className="divide-y divide-border-subtle">
@@ -70,15 +70,15 @@ export function MobileNavDrawer() {
                     aria-current={active ? "page" : undefined}
                     className={`flex min-h-11 items-center justify-between py-2.5 text-sm font-medium transition-colors ${
                       active
-                        ? "text-accent-hover"
-                        : "text-text-primary hover:text-accent-hover"
+                        ? "text-accent-primary"
+                        : "text-text-primary hover:text-accent-primary"
                     }`}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
                   >
                     <span>{item.label}</span>
                     {active ? (
-                      <span className="text-xs text-accent-primary">Active</span>
+                      <span className="text-xs font-medium text-accent-primary">Active</span>
                     ) : null}
                   </Link>
                 </li>

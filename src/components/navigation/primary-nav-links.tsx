@@ -28,10 +28,10 @@ export function PrimaryNavLinks() {
             <li key={item.href}>
               <Link
                 aria-current={active ? "page" : undefined}
-                className={`relative inline-flex min-h-11 items-center rounded-sm px-3.5 text-sm font-medium transition-colors ${
+                className={`relative inline-flex min-h-11 items-center px-3.5 text-sm font-medium transition-colors ${
                   active
-                    ? "bg-bg-elevated/80 text-text-primary"
-                    : "text-text-secondary hover:bg-bg-surface/70 hover:text-text-primary"
+                    ? "text-text-primary"
+                    : "text-text-secondary hover:text-text-primary"
                 }`}
                 href={item.href}
               >
@@ -39,7 +39,7 @@ export function PrimaryNavLinks() {
                 {active ? (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-3.5 bottom-1.5 h-0.5 rounded-full bg-accent-primary"
+                    className="absolute inset-x-3.5 bottom-1.5 h-[2px] rounded-full bg-accent-primary"
                   />
                 ) : null}
               </Link>

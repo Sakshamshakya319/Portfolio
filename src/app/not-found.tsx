@@ -9,7 +9,7 @@ export default function NotFound() {
         aria-labelledby="not-found-title"
         className="editorial-container py-16 sm:py-24"
       >
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-hover">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent-primary">
           404 · Not Found
         </p>
         <h1
@@ -23,7 +23,7 @@ export default function NotFound() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
-            className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent-primary px-5 py-2.5 text-sm font-medium text-text-primary transition-colors hover:bg-accent-hover"
+            className="inline-flex min-h-11 items-center justify-center rounded-sm bg-accent-primary px-5 py-2.5 text-sm font-medium text-text-on-accent transition-colors hover:bg-accent-hover"
             href={IMPLEMENTED_PUBLIC_ROUTES.home}
           >
             Return home

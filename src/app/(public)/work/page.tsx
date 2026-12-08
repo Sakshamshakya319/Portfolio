@@ -19,7 +19,7 @@ export default function WorkPage() {
           className="archive-grid-surface pointer-events-none absolute inset-0"
         />
         <div className="editorial-container relative space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-hover">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">
             Selected Work
           </p>
           <h1 className="text-section-heading max-w-4xl text-text-primary sm:text-5xl">

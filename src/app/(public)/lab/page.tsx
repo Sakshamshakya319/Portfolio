@@ -20,7 +20,7 @@ export default function LabPage() {
           className="archive-grid-surface pointer-events-none absolute inset-0"
         />
         <div className="editorial-container relative space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-hover">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">
             Developer Lab
           </p>
           <h1 className="text-section-heading max-w-4xl text-text-primary sm:text-5xl">
@@ -45,14 +45,14 @@ export default function LabPage() {
                   <span
                     className={`rounded-sm border px-2.5 py-0.5 text-[11px] font-medium ${
                       experiment.status === "Interactive"
-                        ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                        ? "border-status-success-border bg-status-success-bg text-status-success"
                         : "border-border-subtle bg-bg-base text-text-tertiary"
                     }`}
                   >
                     {experiment.status}
                   </span>
                 </div>
-                <h2 className="font-display text-2xl font-semibold tracking-tight text-text-primary group-hover:text-accent-hover">
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-text-primary transition-colors group-hover:text-accent-primary">
                   {experiment.title}
                 </h2>
                 <p className="text-sm leading-relaxed text-text-secondary">
@@ -71,7 +71,7 @@ export default function LabPage() {
                     </li>
                   ))}
                 </ul>
-                <span className="inline-flex items-center gap-1 text-sm font-medium text-accent-hover transition-colors group-hover:text-text-primary">
+                <span className="inline-flex items-center gap-1 text-sm font-medium text-accent-primary transition-colors group-hover:text-accent-hover">
                   <span>Open study</span>
                   <span
                     aria-hidden="true"

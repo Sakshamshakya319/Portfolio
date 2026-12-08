@@ -9,6 +9,7 @@ import {
   FOOTER_UTILITY_LINKS,
   IMPLEMENTED_PUBLIC_ROUTES,
 } from "@/constants/routes";
+import { ThemeExperienceToggle } from "@/features/identity/components/theme-experience-toggle";
 import { RouteTransition } from "@/experience/transitions/route-transition";
 
 export function PublicShell({
@@ -23,7 +24,7 @@ export function PublicShell({
     >
       <SkipToContent />
 
-      <header className="sticky top-0 z-30 border-b border-border-subtle bg-bg-base/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-30 border-b border-border-subtle bg-bg-base/92 backdrop-blur-md">
         <div className="editorial-container relative flex items-center justify-between gap-4 py-2.5">
           <Link
             className="group inline-flex min-h-11 items-center gap-3 pr-2"
@@ -31,7 +32,7 @@ export function PublicShell({
           >
             <svg
               aria-hidden="true"
-              className="h-6 w-6 shrink-0 text-accent-primary transition-transform duration-300 group-hover:rotate-12"
+              className="h-6 w-6 shrink-0 text-accent-graphic transition-transform duration-300 group-hover:rotate-12"
               fill="none"
               viewBox="0 0 24 24"
             >
@@ -59,7 +60,8 @@ export function PublicShell({
 
           <PrimaryNavLinks />
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <ThemeExperienceToggle />
             <Link
               className="hidden min-h-11 items-center rounded-sm border border-border-default bg-bg-surface px-4 text-sm font-medium text-text-primary transition-colors hover:border-border-strong hover:bg-bg-elevated lg:inline-flex"
               href={IMPLEMENTED_PUBLIC_ROUTES.resume}
@@ -85,7 +87,7 @@ export function PublicShell({
             <div className="flex items-center gap-2.5">
               <svg
                 aria-hidden="true"
-                className="h-5 w-5 text-accent-primary"
+                className="h-5 w-5 text-accent-graphic"
                 fill="none"
                 viewBox="0 0 24 24"
               >
@@ -105,7 +107,7 @@ export function PublicShell({
                 {siteConfig.authorName}
               </p>
             </div>
-            <p className="text-sm font-medium text-accent-hover">
+            <p className="text-sm font-medium text-accent-primary">
               {siteConfig.name} · {siteConfig.brand}
             </p>
             <p className="max-w-sm text-sm leading-relaxed text-text-tertiary">

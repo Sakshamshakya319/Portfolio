@@ -17,6 +17,7 @@ describe("Site and environment configuration", () => {
     expect(siteConfig.name).toBe("Living Portfolio");
     expect(siteConfig.brand).toBe("Always Building");
     expect(siteConfig.studioName).toBe("Portfolio Studio");
+    expect(siteConfig.defaultExperience).toBe("canvas");
     expect(siteConfig.routes.home).toBe("/");
   });
 
