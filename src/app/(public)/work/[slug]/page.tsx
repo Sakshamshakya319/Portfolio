@@ -5,23 +5,55 @@ import { notFound } from "next/navigation";
 import { IMPLEMENTED_PUBLIC_ROUTES } from "@/constants/routes";
 import { ProjectPreviewArtwork } from "@/features/projects/components/project-preview-artwork";
 import {
-  getAllProjects,
   getProjectBySlug,
-  getRelatedProjects,
+  type ProjectRecord,
 } from "@/features/projects/data/projects";
 import { buildProjectDetailPath } from "@/lib/routes/paths";
+import {
+  getPublishedPublicProjectBySlug,
+  listPublishedPublicProjects,
+  normalizePublicProjectCategory,
+} from "@/server/cms/projects";
+
+export const dynamic = "force-dynamic";
 
 type Props = Readonly<{
   params: Promise<{ slug: string }>;
 }>;
 
-export function generateStaticParams() {
-  return getAllProjects().map((project) => ({ slug: project.slug }));
+async function resolvePublicProject(slug: string): Promise<ProjectRecord | null> {
+  const cms = await getPublishedPublicProjectBySlug(slug);
+  if (!cms) {
+    return null;
+  }
+  const seed = getProjectBySlug(slug);
+  return {
+    slug: cms.slug,
+    title: cms.title,
+    tagline: cms.tagline,
+    category: normalizePublicProjectCategory(cms.category),
+    featured: cms.featured,
+    statusLabel: cms.statusLabel,
+    role: cms.role,
+    timeframe: cms.timeframe,
+    previewImage: cms.previewImage || seed?.previewImage || "/images/projects/living-portfolio-preview.jpg",
+    previewAlt: cms.previewAlt || cms.title,
+    previewCaption: cms.previewCaption || cms.tagline,
+    secondaryVisual: seed?.secondaryVisual,
+    summary: cms.summary,
+    problemStatement: cms.problemStatement,
+    approach: cms.approach,
+    highlights: cms.highlights,
+    architectureNotes: cms.architectureNotes,
+    stack: cms.stack,
+    outcomeNote: cms.outcomeNote,
+    availabilityNote: cms.availabilityNote,
+  };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await resolvePublicProject(slug);
 
   if (!project) {
     return { title: "Project Not Found" };
@@ -35,13 +67,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await resolvePublicProject(slug);
 
   if (!project) {
     notFound();
   }
 
-  const related = getRelatedProjects(project.slug, 2);
+  const allPublished = await listPublishedPublicProjects();
+  const related = allPublished
+    .filter((p) => p.slug !== project.slug)
+    .slice(0, 2);
 
   return (
     <article className="divide-y divide-border-subtle">

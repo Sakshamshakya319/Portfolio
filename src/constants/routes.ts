@@ -13,6 +13,8 @@ export const IMPLEMENTED_PUBLIC_ROUTES = {
 } as const;
 
 export const IMPLEMENTED_ADMIN_ROUTES = {
+  dashboard: "/admin",
+  login: "/admin/login",
   unavailable: "/admin",
 } as const;
 

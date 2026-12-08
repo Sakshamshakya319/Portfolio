@@ -309,3 +309,145 @@ body {
     padding: 0 !important;
   }
 }
+
+/* Portfolio Studio Tiptap ProseMirror Writing Canvas */
+.studio-tiptap-prosemirror:focus,
+.studio-tiptap-prosemirror:focus-visible {
+  outline: none !important;
+}
+
+.studio-tiptap-prosemirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca19c;
+  pointer-events: none;
+  height: 0;
+}
+
+.studio-tiptap-prosemirror h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.studio-tiptap-prosemirror h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.studio-tiptap-prosemirror h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.studio-tiptap-prosemirror p {
+  margin-bottom: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.78;
+}
+
+.studio-tiptap-prosemirror ul:not([data-type="taskList"]) {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.studio-tiptap-prosemirror ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.studio-tiptap-prosemirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.studio-tiptap-prosemirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.studio-tiptap-prosemirror ul[data-type="taskList"] li > label {
+  margin-top: 0.25rem;
+  user-select: none;
+}
+
+.studio-tiptap-prosemirror blockquote {
+  border-left: 3px solid #25372d;
+  padding: 0.4rem 0 0.4rem 1rem;
+  margin: 1rem 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #3a3f3a;
+}
+
+.studio-tiptap-prosemirror pre.studio-code-block {
+  background: #0d1117;
+  color: #e6edf3;
+  border-radius: 0.375rem;
+  padding: 0.9rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.studio-tiptap-prosemirror code:not(pre code) {
+  background: #eef1ec;
+  border: 1px solid #e2e5e0;
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.studio-tiptap-prosemirror hr {
+  border: 0;
+  border-top: 1px solid #e2e5e0;
+  margin: 1.5rem 0;
+}
+
+.studio-tiptap-prosemirror .tableWrapper {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 1.15rem 0;
+}
+
+.studio-tiptap-prosemirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #d3d8d0;
+}
+
+.studio-tiptap-prosemirror th,
+.studio-tiptap-prosemirror td {
+  border: 1px solid #e2e5e0;
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+  text-align: left;
+  min-width: 80px;
+}
+
+.studio-tiptap-prosemirror th {
+  background: #f3f5f2;
+  font-weight: 600;
+}

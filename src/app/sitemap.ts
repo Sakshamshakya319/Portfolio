@@ -9,9 +9,13 @@ import {
   buildLabExperimentPath,
   buildProjectDetailPath,
 } from "@/lib/routes/paths";
+import { listPublishedPublicArticles } from "@/server/cms/articles";
+import { listPublishedPublicProjects } from "@/server/cms/projects";
+
+export const dynamic = "force-dynamic";
 
 /**
- * Generates public sitemap entries exclusively for implemented public routes and detail pages.
+ * Synchronous deterministic sitemap builder used by unit tests and static fallback.
  * Deliberately excludes /admin routes.
  */
 export function buildSitemapEntries(baseOrigin?: string): MetadataRoute.Sitemap {
@@ -54,6 +58,31 @@ export function buildSitemapEntries(baseOrigin?: string): MetadataRoute.Sitemap 
   }));
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return buildSitemapEntries(publicEnv.appUrl?.origin);
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const origin = publicEnv.appUrl?.origin ?? "http://localhost:3000";
+  const staticEntries = buildSitemapEntries(origin).filter(
+    (entry) =>
+      !entry.url.includes("/blog/") && !entry.url.includes("/work/"),
+  );
+
+  const [articles, projects] = await Promise.all([
+    listPublishedPublicArticles(),
+    listPublishedPublicProjects(),
+  ]);
+
+  const articleEntries: MetadataRoute.Sitemap = articles.map((article) => ({
+    url: `${origin}${buildJournalArticlePath(article.slug)}`,
+    lastModified: new Date(article.updatedAt),
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${origin}${buildProjectDetailPath(project.slug)}`,
+    lastModified: new Date(project.updatedAt),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticEntries, ...projectEntries, ...articleEntries];
 }

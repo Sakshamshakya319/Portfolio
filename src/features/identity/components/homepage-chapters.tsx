@@ -3,10 +3,6 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { IMPLEMENTED_PUBLIC_ROUTES } from "@/constants/routes";
 import { AUTHOR_PROFILE } from "@/features/identity/data/profile";
-import {
-  estimateReadingMinutes,
-  getAllArticles,
-} from "@/features/journal/data/articles";
 import { getAllExperiments } from "@/features/lab/data/experiments";
 import { ProjectPreviewArtwork } from "@/features/projects/components/project-preview-artwork";
 import { getFeaturedProjects } from "@/features/projects/data/projects";
@@ -15,6 +11,7 @@ import {
   buildLabExperimentPath,
   buildProjectDetailPath,
 } from "@/lib/routes/paths";
+import { listPublishedPublicArticles } from "@/server/cms/articles";
 import { EditorialHeroReveal, EditorialMotionSurface } from "./editorial-hero-reveal";
 import { PolyhedralLatticeHero } from "./polyhedral-lattice-hero";
 
@@ -23,10 +20,10 @@ import { PolyhedralLatticeHero } from "./polyhedral-lattice-hero";
  * interactive 3D Polyhedral Lattice sculpture, asymmetric Selected Work spreads,
  * and streamlined routes into About, Journal, Lab, and Contact.
  */
-export function HomepageChapters() {
+export async function HomepageChapters() {
   const featuredProjects = getFeaturedProjects();
   const [spotlightProject, ...curatedProjects] = featuredProjects;
-  const latestArticles = getAllArticles().slice(0, 2);
+  const latestArticles = (await listPublishedPublicArticles()).slice(0, 2);
   const featuredExperiments = getAllExperiments().slice(0, 2);
 
   return (
@@ -325,9 +322,9 @@ export function HomepageChapters() {
               {latestArticles.map((article) => (
                 <article key={article.slug} className="py-5">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-text-tertiary">
-                    <span className="font-medium text-accent-primary">{article.topic}</span>
+                    <span className="font-medium text-accent-primary">{article.category}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{estimateReadingMinutes(article)} min read</span>
+                    <span>{article.readingMinutes} min read</span>
                   </div>
                   <h3 className="mt-1.5 font-display text-xl font-semibold text-text-primary">
                     <Link
@@ -338,7 +335,7 @@ export function HomepageChapters() {
                     </Link>
                   </h3>
                   <p className="mt-1.5 max-w-[64ch] text-sm leading-relaxed text-text-secondary">
-                    {article.summary}
+                    {article.excerpt || article.subtitle}
                   </p>
                 </article>
               ))}

@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { WorkShowcaseGrid } from "@/features/projects/components/work-showcase-grid";
-import { getAllProjects } from "@/features/projects/data/projects";
+import type { ProjectRecord } from "@/features/projects/data/projects";
+import {
+  listPublishedPublicProjects,
+  normalizePublicProjectCategory,
+} from "@/server/cms/projects";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -8,8 +14,29 @@ export const metadata: Metadata = {
     "Selected full-stack platforms, AI & analytics workflows, and edge-native web architectures by Saksham Shakya.",
 };
 
-export default function WorkPage() {
-  const projects = getAllProjects();
+export default async function WorkPage() {
+  const cmsProjects = await listPublishedPublicProjects();
+  const projects: ProjectRecord[] = cmsProjects.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    tagline: p.tagline,
+    category: normalizePublicProjectCategory(p.category),
+    featured: p.featured,
+    statusLabel: p.statusLabel,
+    role: p.role,
+    timeframe: p.timeframe,
+    previewImage: p.previewImage || "/images/projects/living-portfolio-preview.jpg",
+    previewAlt: p.previewAlt || p.title,
+    previewCaption: p.previewCaption || p.tagline,
+    summary: p.summary,
+    problemStatement: p.problemStatement,
+    approach: p.approach,
+    highlights: p.highlights,
+    architectureNotes: p.architectureNotes,
+    stack: p.stack,
+    outcomeNote: p.outcomeNote,
+    availabilityNote: p.availabilityNote,
+  }));
 
   return (
     <div className="divide-y divide-border-subtle">

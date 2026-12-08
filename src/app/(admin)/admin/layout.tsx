@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { StudioShell } from "@/components/layout/studio-shell";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: { absolute: siteConfig.studioName },
+  title: {
+    default: siteConfig.studioName,
+    template: `%s · ${siteConfig.studioName}`,
+  },
   robots: {
     index: false,
     follow: false,
   },
 };
 
-export default function StudioLayout({
+/**
+ * Root metadata shell for all administrative routes without imposing the workspace sidebar
+ * onto unauthenticated authentication screens.
+ */
+export default function AdminRootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
-  return <StudioShell>{children}</StudioShell>;
+  return <>{children}</>;
 }

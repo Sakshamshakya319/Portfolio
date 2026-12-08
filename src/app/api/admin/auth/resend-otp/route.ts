@@ -1,0 +1,103 @@
+import { NextResponse } from "next/server";
+import { maskEmailAddress } from "@/lib/auth/mask-email";
+import { AppError, isAppError } from "@/lib/errors/app-error";
+import { ERROR_CODES } from "@/lib/errors/error-codes";
+import {
+  createOtpChallenge,
+  deleteOtpChallenge,
+  OTP_RESEND_COOLDOWN_SECONDS,
+} from "@/server/auth/otp";
+import { assertSameOriginRequest } from "@/server/auth/request-origin";
+import {
+  buildPendingOtpCookieOptions,
+  getVerifiedPendingOtpChallenge,
+  signPendingOtpToken,
+} from "@/server/auth/session";
+import { createNeonSqlClient, findVerifiedNeonAdminByEmail } from "@/server/db/neon";
+import { sendAdminOtpEmail } from "@/server/email/mailer";
+import { apiErrorFromUnknown } from "@/server/http/api-response";
+
+/**
+ * Re-issues a single-use OTP email for an already password + Turnstile verified pending challenge.
+ * Enforces the Postgres cooldown period and live Neon admin verification.
+ */
+export async function POST(request: Request): Promise<Response> {
+  try {
+    assertSameOriginRequest(request);
+
+    const pending = await getVerifiedPendingOtpChallenge();
+    if (!pending) {
+      throw new AppError({
+        code: ERROR_CODES.UNAUTHORIZED,
+        publicMessage: "Your verification session expired. Please sign in with your password again.",
+        internalMessage: "Missing or expired lp_admin_pending cookie on resend-otp.",
+      });
+    }
+
+    const sql = createNeonSqlClient();
+    const admin = await findVerifiedNeonAdminByEmail(sql, pending.email);
+    if (!admin || admin.id !== pending.sub) {
+      throw new AppError({
+        code: ERROR_CODES.UNAUTHORIZED,
+        publicMessage: "Administrative access could not be verified. Please sign in again.",
+        internalMessage: "Admin missing or unverified during OTP resend.",
+      });
+    }
+
+    const challenge = await createOtpChallenge(sql, admin.email);
+
+    try {
+      await sendAdminOtpEmail({
+        toEmail: admin.email,
+        otpCode: challenge.otpCode,
+        expiresMinutes: challenge.expiresMinutes,
+      });
+    } catch (emailError) {
+      await deleteOtpChallenge(sql, challenge.challengeId).catch(() => {});
+      throw emailError;
+    }
+
+    const nextPendingToken = await signPendingOtpToken({
+      id: admin.id,
+      email: admin.email,
+      name: admin.name,
+      challengeId: challenge.challengeId,
+    });
+    const pendingCookieOpts = buildPendingOtpCookieOptions();
+
+    const response = NextResponse.json(
+      {
+        success: true,
+        data: {
+          challengeId: challenge.challengeId,
+          maskedEmail: maskEmailAddress(admin.email),
+          expiresMinutes: challenge.expiresMinutes,
+          cooldownSeconds: OTP_RESEND_COOLDOWN_SECONDS,
+        },
+      },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
+
+    response.cookies.set(pendingCookieOpts.name, nextPendingToken, {
+      httpOnly: pendingCookieOpts.httpOnly,
+      sameSite: pendingCookieOpts.sameSite,
+      secure: pendingCookieOpts.secure,
+      path: pendingCookieOpts.path,
+      maxAge: pendingCookieOpts.maxAge,
+    });
+
+    return response;
+  } catch (error) {
+    const retryAfter =
+      isAppError(error) &&
+      error.code === ERROR_CODES.RATE_LIMITED &&
+      typeof error.context?.retryAfterSeconds === "number"
+        ? { "Retry-After": String(error.context.retryAfterSeconds) }
+        : undefined;
+
+    return apiErrorFromUnknown(error, {
+      event: "admin.auth.resend_otp.failed",
+      headers: retryAfter,
+    });
+  }
+}
