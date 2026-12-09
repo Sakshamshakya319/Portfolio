@@ -154,6 +154,35 @@ export async function ensureCmsSchema(
         )
       `);
 
+      await sql.query(`
+        ALTER TABLE public.cms_site_profile
+        ADD COLUMN IF NOT EXISTS resume_professional_data JSONB NOT NULL DEFAULT
+          '{"education":[],"experience":[],"skillGroups":[],"achievements":[],"links":[],"selectedProjectSlugs":[]}'::jsonb
+      `);
+
+      await sql.query(`
+        CREATE TABLE IF NOT EXISTS public.cms_resume_versions (
+          id UUID PRIMARY KEY,
+          media_key TEXT NOT NULL REFERENCES public.cms_media(key) ON DELETE RESTRICT,
+          title TEXT NOT NULL,
+          version INTEGER NOT NULL UNIQUE CHECK (version > 0),
+          status TEXT NOT NULL CHECK (status IN ('draft', 'published', 'archived')),
+          uploaded_by TEXT,
+          published_at TIMESTAMPTZ,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        )
+      `);
+      await sql.query(`CREATE SEQUENCE IF NOT EXISTS public.cms_resume_version_seq START WITH 1`);
+      await sql.query(`
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_cms_resume_one_published
+        ON public.cms_resume_versions (status) WHERE status = 'published'
+      `);
+      await sql.query(`
+        CREATE INDEX IF NOT EXISTS idx_cms_resume_history
+        ON public.cms_resume_versions (created_at DESC)
+      `);
+
       // Seed legacy Digital Journal essays once if cms_articles is empty
       const articleCountRows = await sql.query(
         "SELECT COUNT(*)::int AS cnt FROM public.cms_articles",

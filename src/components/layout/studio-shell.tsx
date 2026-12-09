@@ -73,6 +73,7 @@ const NAV_GROUPS: readonly NavGroup[] = [
     heading: "Identity",
     items: [
       { label: "Profile & Bio", href: "/admin/profile", icon: User },
+      { label: "Résumé", href: "/admin/resume", icon: FileText },
       { label: "SEO Defaults", href: "/admin/seo", icon: Search },
     ],
   },
@@ -94,6 +95,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   media: "Media Library",
   activity: "Activity",
   profile: "Profile & Bio",
+  resume: "Résumé",
   seo: "SEO Defaults",
   settings: "Settings",
   security: "Security",

@@ -75,7 +75,8 @@ export function verifyMagicBytesMatchContentType(
         bytes[0] === 0x25 &&
         bytes[1] === 0x50 &&
         bytes[2] === 0x44 &&
-        bytes[3] === 0x46
+        bytes[3] === 0x46 &&
+        bytes[4] === 0x2d
       );
     default:
       return false;
@@ -244,12 +245,12 @@ export async function commitUploadedMedia(
   }
 
   const sizeBytes = Number(head.ContentLength ?? 0);
-  if (sizeBytes <= 0 || sizeBytes > MAX_UPLOAD_BYTES) {
+  if (sizeBytes <= 0 || sizeBytes > MAX_UPLOAD_BYTES || head.ContentType?.toLowerCase() !== contentType) {
     await deleteStorageObject(s3Client, { bucket: config.bucket, key }).catch(() => {});
     throw new AppError({
       code: ERROR_CODES.VALIDATION_ERROR,
-      publicMessage: "Media file must be between 1 byte and 10 MB.",
-      internalMessage: `Deleted invalid-sized upload (${sizeBytes} bytes): ${key}`,
+      publicMessage: "Media file metadata is invalid or the file exceeds 10 MB.",
+      internalMessage: `Deleted invalid media upload (${sizeBytes} bytes, ${head.ContentType ?? "missing content type"}): ${key}`,
     });
   }
 
@@ -361,7 +362,7 @@ export async function updateAdminMediaMetadata(
 export async function findMediaAssetReferences(
   sql: NeonQueryFunction<false, false>,
   key: string,
-): Promise<{ articles: { id: string; title: string; status: string }[] }> {
+): Promise<{ articles: { id: string; title: string; status: string }[]; resumeVersions: boolean }> {
   await ensureCmsSchema(sql);
   const publicPath = buildPublicMediaUrl(key);
 
@@ -373,8 +374,13 @@ export async function findMediaAssetReferences(
         OR content_json::text LIKE $2`,
     [key, `%${publicPath}%`],
   );
+  const resumeRows = await sql.query(
+    "SELECT 1 FROM public.cms_resume_versions WHERE media_key = $1 LIMIT 1",
+    [key],
+  );
 
   return {
+    resumeVersions: resumeRows.length > 0,
     articles: rows.map((r) => {
       const row = r as Record<string, unknown>;
       return {
@@ -399,6 +405,13 @@ export async function deleteAdminMediaAsset(
   const key = validateStorageObjectKey(input.key);
 
   const refs = await findMediaAssetReferences(sql, key);
+  if (refs.resumeVersions) {
+    throw new AppError({
+      code: ERROR_CODES.CONFLICT,
+      publicMessage: "This file belongs to a résumé version. Remove that version from Résumé management first.",
+      internalMessage: `Prevented media-library deletion of résumé object ${key}.`,
+    });
+  }
   if (refs.articles.length > 0 && !input.force) {
     const names = refs.articles.map((a) => `"${a.title}" (${a.status})`).join(", ");
     throw new AppError({
@@ -430,6 +443,11 @@ export async function getPublicMediaMetadata(
   key: string,
 ): Promise<CmsMediaRecord | null> {
   const cleanKey = validateStorageObjectKey(key);
+  // Résumé PDFs are served only by the stable published/download and authenticated preview routes.
+  // This prevents draft and archived versions from being exposed through the generic media proxy.
+  if (cleanKey.startsWith("resume/")) {
+    return null;
+  }
   if (!process.env.neon_db?.trim()) {
     return null;
   }

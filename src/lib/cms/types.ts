@@ -116,7 +116,7 @@ export type CmsActivityRecord = Readonly<{
   id: string;
   actorName: string;
   action: string;
-  entityType: "article" | "project" | "media" | "profile" | "system";
+  entityType: "article" | "project" | "media" | "profile" | "resume" | "system";
   entityId: string;
   entityTitle: string;
   createdAt: string;
@@ -138,6 +138,75 @@ export type CmsSiteProfile = Readonly<{
   defaultOgImageKey: string | null;
   editorCompactSidebar: boolean;
   updatedAt: string;
+}>;
+
+export type ResumeStatus = "draft" | "published" | "archived";
+
+export type ResumeEducation = Readonly<{
+  id: string;
+  institution: string;
+  qualification: string;
+  field: string;
+  startDate: string;
+  endDate: string;
+  detail: string;
+  visible: boolean;
+}>;
+
+export type ResumeExperience = Readonly<{
+  id: string;
+  organization: string;
+  role: string;
+  startDate: string;
+  endDate: string;
+  summary: string;
+  visible: boolean;
+}>;
+
+export type ResumeSkillGroup = Readonly<{
+  id: string;
+  category: string;
+  skills: readonly string[];
+  visible: boolean;
+}>;
+
+export type ResumeAchievement = Readonly<{
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  url: string;
+  detail: string;
+  visible: boolean;
+}>;
+
+export type ResumeProfessionalLink = Readonly<{
+  id: string;
+  label: string;
+  url: string;
+  visible: boolean;
+}>;
+
+export type ResumeProfessionalData = Readonly<{
+  education: readonly ResumeEducation[];
+  experience: readonly ResumeExperience[];
+  skillGroups: readonly ResumeSkillGroup[];
+  achievements: readonly ResumeAchievement[];
+  links: readonly ResumeProfessionalLink[];
+  selectedProjectSlugs: readonly string[];
+}>;
+
+export type CmsResumeVersion = Readonly<{
+  id: string;
+  mediaKey: string;
+  originalFilename: string;
+  title: string;
+  sizeBytes: number;
+  version: number;
+  status: ResumeStatus;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string | null;
 }>;
 
 export type WorkspaceOverviewStats = Readonly<{

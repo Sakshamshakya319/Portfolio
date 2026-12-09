@@ -29,7 +29,7 @@ async function waitForServer() {
       fail(`Next.js server exited before becoming ready (${child.exitCode}).`);
     }
     try {
-      const response = await request("/about");
+      const response = await request("/contact");
       if (response.status === 200) return;
     } catch {
       // The server is still starting.
@@ -42,15 +42,28 @@ async function waitForServer() {
 try {
   await waitForServer();
 
-  const publicPage = await request("/about");
+  const publicPage = await request("/contact");
   if (publicPage.status !== 200) {
-    fail(`/about returned HTTP ${publicPage.status}, expected 200.`);
+    fail(`/contact returned HTTP ${publicPage.status}, expected 200.`);
   }
 
   const loginResponse = await request("/admin/login");
   const loginHtml = await loginResponse.text();
   if (loginResponse.status !== 200 || !loginHtml.includes("<form")) {
     fail(`/admin/login did not render a login form (HTTP ${loginResponse.status}).`);
+  }
+
+  const resumeWorkspaceResponse = await request("/admin/resume");
+  if (
+    resumeWorkspaceResponse.status !== 307 ||
+    resumeWorkspaceResponse.headers.get("location") !== "/admin/login"
+  ) {
+    fail("/admin/resume did not redirect an unauthenticated visitor to /admin/login.");
+  }
+
+  const resumeAdminApiResponse = await request("/api/admin/resume");
+  if (resumeAdminApiResponse.status !== 401) {
+    fail(`/api/admin/resume returned HTTP ${resumeAdminApiResponse.status} without an admin session.`);
   }
 
   const sensitiveQueryResponse = await request(
@@ -87,7 +100,7 @@ try {
     fail(`request-otp accepted unsupported GET (HTTP ${unsupportedMethod.status}).`);
   }
 
-  console.log("Smoke checks passed: public route, login form, sensitive-query handling, and OTP method guard.");
+  console.log("Smoke checks passed: public route, login form, résumé admin guards, sensitive-query handling, and OTP method guard.");
 } finally {
   if (child.exitCode === null) {
     const exited = once(child, "exit");

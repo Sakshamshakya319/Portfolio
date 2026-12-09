@@ -70,6 +70,8 @@ export async function createPresignedDownloadUrl(
     bucket: string;
     key: string;
     expiresInSeconds?: number;
+    disposition?: "attachment" | "inline";
+    filename?: string;
   }>,
 ): Promise<{ url: string; key: string; expiresInSeconds: number }> {
   const key = validateStorageObjectKey(input.key);
@@ -77,6 +79,12 @@ export async function createPresignedDownloadUrl(
   const command = new GetObjectCommand({
     Bucket: input.bucket,
     Key: key,
+    ResponseContentType: "application/pdf",
+    ...(input.disposition && input.filename
+      ? {
+          ResponseContentDisposition: `${input.disposition}; filename="${input.filename.replace(/["\\\r\n]/g, "-")}"`,
+        }
+      : {}),
   });
   const url = await getSignedUrl(client, command, { expiresIn: expiresInSeconds });
 

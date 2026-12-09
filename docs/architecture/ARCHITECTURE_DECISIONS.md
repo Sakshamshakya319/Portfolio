@@ -220,6 +220,25 @@ The repository has no Cloudflare Access integration, application session, or adm
 
 ---
 
+## ADR-011: Dynamic Résumé Versions on Existing Neon and S3 Infrastructure
+
+### Status
+**Accepted — local implementation; development integration verification pending**
+
+### Context
+The public résumé needs an independently managed PDF and structured professional information without introducing a new data, authentication, or storage provider. The live application uses Neon Postgres, `cms_site_profile`, `cms_media`, Neon Auth, and presigned S3-compatible object uploads. The existing CMS schema is initialized idempotently by `ensureCmsSchema`.
+
+### Decision
+- Keep name, headline, summary, contact, and current-interest fields in the shared site profile. Store ordered résumé-only education, experience, skill categories, achievements, links, and project selections in a JSONB field on that same profile.
+- Store PDF version metadata in `cms_resume_versions`, referencing `cms_media`; allocate monotonically increasing version numbers from a Postgres sequence, keep résumé keys under a private `resume/` prefix, and block them from generic public media delivery.
+- Use the existing authenticated presign and server-side `HeadObject`/PDF-signature commit flow. Draft uploads do not change the active public document.
+- Publish or restore through a single database update statement, backed by a partial unique index that permits at most one published version.
+- Resolve public download and preview from the published record at request time, verify object metadata, and redirect to a short-lived signed URL with `no-store` response headers.
+
+### Consequences
+- **Positive:** Updates require no source change or redeployment; previous versions remain available to the authenticated administrator; existing infrastructure and profile source remain authoritative.
+- **Limitations:** The repository does not currently have a dedicated PostgreSQL migration runner; the additive table/column/index use the existing idempotent schema initializer. Validate that initializer and full upload/publish workflow against a non-production Neon/S3 environment before production rollout.
+
 ## Related Documentation
 
 - [System Architecture](./SYSTEM_ARCHITECTURE.md)

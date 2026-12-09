@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IMPLEMENTED_PUBLIC_ROUTES } from "@/constants/routes";
 import { AUTHOR_PROFILE } from "@/features/identity/data/profile";
+import { getCmsSiteProfile } from "@/server/cms/profile";
+import { getResumeProfessionalData } from "@/server/cms/resume";
+import { createNeonSqlClient } from "@/server/db/neon";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About",
@@ -9,7 +14,13 @@ export const metadata: Metadata = {
     "Background, engineering principles, and technical capabilities of Saksham Shakya — Always Building.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const sql = createNeonSqlClient();
+  const [profile, professional] = await Promise.all([
+    getCmsSiteProfile(sql),
+    getResumeProfessionalData(sql),
+  ]);
+  const skillGroups = professional.skillGroups.filter((group) => group.visible && group.category && group.skills.length);
   return (
     <div className="divide-y divide-border-subtle">
       <section className="relative py-14 sm:py-20">
@@ -22,12 +33,11 @@ export default function AboutPage() {
             About
           </p>
           <h1 className="text-section-heading max-w-4xl text-text-primary sm:text-5xl">
-            Engineering with clarity, durability, and human intention.
+            {profile.roleTitle || "Engineering with clarity, durability, and human intention."}
           </h1>
           <div className="max-w-[66ch] space-y-5 text-base leading-relaxed text-text-secondary sm:text-[17px]">
-            {AUTHOR_PROFILE.storyParagraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+            {profile.tagline ? <p>{profile.tagline}</p> : null}
+            {profile.bio ? <p>{profile.bio}</p> : null}
           </div>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
@@ -75,7 +85,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="capabilities-title" className="bg-bg-sunken/55 py-14 sm:py-18">
+      {skillGroups.length ? <section aria-labelledby="capabilities-title" className="bg-bg-sunken/55 py-14 sm:py-18">
         <div className="editorial-container space-y-8">
           <div className="max-w-2xl space-y-1.5">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-primary">
@@ -90,22 +100,19 @@ export default function AboutPage() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            {AUTHOR_PROFILE.capabilities.map((group) => (
+            {skillGroups.map((group) => (
               <div
-                key={group.area}
+                key={group.id}
                 className="flex flex-col justify-between space-y-5 rounded-sm border border-border-subtle bg-bg-base p-6"
               >
                 <div className="space-y-2">
                   <h3 className="font-display text-lg font-semibold text-text-primary">
-                    {group.area}
+                    {group.category}
                   </h3>
-                  <p className="text-sm leading-relaxed text-text-tertiary">
-                    {group.description}
-                  </p>
                 </div>
 
                 <ul className="space-y-2 border-t border-border-subtle pt-4 text-sm text-text-secondary">
-                  {group.items.map((item) => (
+                  {group.skills.map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <span
                         aria-hidden="true"
@@ -119,7 +126,7 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section> : null}
     </div>
   );
 }

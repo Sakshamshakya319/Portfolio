@@ -73,6 +73,7 @@ export async function PATCH(request: Request): Promise<Response> {
 
     revalidatePath("/");
     revalidatePath("/about");
+    revalidatePath("/resume");
     revalidatePath("/now");
     revalidatePath("/contact");
     revalidatePath("/admin");

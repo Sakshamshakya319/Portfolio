@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+.resume-section-heading {
+  color: var(--color-text-tertiary);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /*
  * Canvas — The Living Editorial (Default Theme)
  * Warm archival paper, high-contrast graphite ink, and architectural vermilion accents.

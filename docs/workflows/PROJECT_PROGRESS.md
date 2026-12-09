@@ -1,10 +1,10 @@
 # Project Progress Tracker — Living Portfolio
 
 > **Brand Identity:** Always Building
-> **Last Updated:** December 7, 2026
-> **Current Development Phase:** Production Deployment Recovery
-> **Current Task:** Local OpenNext recovery verified; Workers Builds settings corrected; production deploy remains blocked by missing GitHub repository and local Wrangler authorization.
-> **Next Task:** Restore the configured GitHub repository or provide its correct existing URL, then authorize the existing Worker deployment through a least-privilege credential.
+> **Last Updated:** December 10, 2026
+> **Current Development Phase:** Portfolio Studio Features
+> **Current Task:** Dynamic résumé management implemented locally; database and object-storage workflow awaits a development environment for end-to-end verification.
+> **Next Task:** Verify résumé upload, preview, publication, restore and download against a non-production Neon database and storage bucket.
 > **Master Index:** [docs/INDEX.md](../INDEX.md)
 
 ---
@@ -422,3 +422,11 @@ pie title Phase 1 Task Completion Status
 - **GitHub commits:** `beec35d` added CI baseline tests; `fd7ba49` added the smoke script; `b4b607e` added sensitive-query protection and tests; `8efb507` restored the smoke script after it was omitted from an intermediate tree update.
 - **Verification:** Local coverage tests passed (4 files / 20 tests), local HTTP smoke tests passed, and GitHub Actions CI run #9 (`8efb507`) passed typecheck, lint, tests, production build and smoke tests. One non-blocking warning remains: `actions/checkout@v4` and `actions/setup-node@v4` target Node.js 20 while the runner forces Node.js 24. The failure history remains visible in earlier runs.
 - **Prompt:** Reusable repair prompt saved as `docs/workflows/GITHUB_ACTIONS_REPAIR_PROMPT.md`.
+
+## 31. Dynamic Résumé Management — 2026-12-10
+
+- **Implementation:** Added an editable résumé profile backed by the existing `cms_site_profile`, an idempotent additive schema update and version table in `src/server/cms/schema.ts`, and a partial unique index allowing only one published résumé. The existing authenticated presigned S3 upload and PDF signature verification are reused; résumé objects are denied by the generic public media proxy.
+- **Public experience:** `/resume` now renders shared Profile & Bio content, managed education, experience, skills, achievements, links, selected published projects and the currently published PDF metadata. `/about` now uses the same saved profile and skill categories. Stable `/api/resume/download` and `/api/resume/preview` routes resolve the published record on every request and redirect to a short-lived signed file URL with `no-store` headers.
+- **Portfolio Studio:** Added `/admin/resume` under Identity with profile-entry management, drag-and-drop PDF upload with progress/cancel, draft preview, explicit public confirmation, publish/restore, version history, and protected draft/archived deletion. Media Library deletion also protects résumé-referenced files.
+- **Verification:** `npm run typecheck`, `npm run lint`, `npm test` (11 tests / 2 files), `npm run build`, `npm run test:smoke`, `npm run cf:build`, and `git diff --check` passed. Smoke coverage confirms the workspace page redirects and its API rejects unauthenticated requests. OpenNext emitted its existing Windows/WSL compatibility warning.
+- **Not verified:** No résumé upload/publish was performed; no production database, object storage, deployment, or existing résumé was modified. Full workflow testing, responsive browser screenshots, and private-version access checks need a non-production Neon/S3 environment. The Cloudflare documentation MCP returned no matching material.
