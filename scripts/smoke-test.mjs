@@ -54,7 +54,7 @@ try {
   }
 
   const sensitiveQueryResponse = await request(
-    "/admin/login?email=fixture%40example.invalid&password=fixture-value&otp=000000",
+    "/admin/login?email=ci-smoke-sensitive-5e91%40example.invalid&password=ci-smoke-password-2f84&otp=ci-smoke-otp-7a31",
   );
   if (sensitiveQueryResponse.status === 307) {
     const location = sensitiveQueryResponse.headers.get("location");
@@ -69,7 +69,13 @@ try {
     }
   } else if (sensitiveQueryResponse.status === 200) {
     const html = await sensitiveQueryResponse.text();
-    if (["fixture@example.invalid", "fixture-value", "000000"].some((value) => html.includes(value))) {
+    if (
+      [
+        "ci-smoke-sensitive-5e91@example.invalid",
+        "ci-smoke-password-2f84",
+        "ci-smoke-otp-7a31",
+      ].some((value) => html.includes(value))
+    ) {
       fail("login response reflected sensitive query values.");
     }
   } else {
