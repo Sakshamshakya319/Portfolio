@@ -451,3 +451,74 @@ body {
   background: #f3f5f2;
   font-weight: 600;
 }
+
+/*
+ * Blog listing responds to the width left by the Studio sidebar, not the
+ * viewport. The fixed table layout keeps content and action columns inside
+ * their available tracks instead of growing to their intrinsic min-content.
+ */
+.blog-management-layout {
+  container: blog-management / inline-size;
+}
+
+.blog-table-view {
+  display: none;
+}
+
+.blog-card-view {
+  display: grid;
+}
+
+.blog-article-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.blog-article-col {
+  width: auto;
+}
+
+.blog-status-col {
+  width: 9rem;
+}
+
+.blog-actions-col {
+  width: 7.75rem;
+}
+
+.blog-detail-col,
+.blog-detail-column {
+  display: none;
+}
+
+.blog-article-compact-meta {
+  display: none;
+}
+
+@container blog-management (min-width: 700px) {
+  .blog-table-view {
+    display: block;
+  }
+
+  .blog-card-view {
+    display: none;
+  }
+
+  .blog-article-compact-meta {
+    display: flex;
+  }
+}
+
+@container blog-management (min-width: 1000px) {
+  .blog-detail-col {
+    display: table-column;
+  }
+
+  .blog-detail-column {
+    display: table-cell;
+  }
+
+  .blog-article-compact-meta {
+    display: none;
+  }
+}

@@ -55,10 +55,13 @@ export async function findVerifiedNeonAdminByEmail(
       [normalizedEmail],
     );
   } catch (cause) {
+    const postgresCode = getSafePostgresErrorCode(cause);
     throw new AppError({
       code: ERROR_CODES.SERVICE_UNAVAILABLE,
       publicMessage: "Administrative directory is temporarily unreachable. Please try again shortly.",
-      internalMessage: "Neon SQL admin lookup query failed.",
+      internalMessage: postgresCode
+        ? `Neon SQL admin lookup query failed (PostgreSQL ${postgresCode}).`
+        : "Neon SQL admin lookup query failed (driver or connection error).",
       cause,
     });
   }
@@ -79,4 +82,13 @@ export async function findVerifiedNeonAdminByEmail(
     role: row.role,
     emailVerified: row.emailVerified,
   };
+}
+
+function getSafePostgresErrorCode(error: unknown): string | null {
+  if (!error || typeof error !== "object" || !("code" in error)) {
+    return null;
+  }
+
+  const code = error.code;
+  return typeof code === "string" && /^[0-9A-Z]{5}$/.test(code) ? code : null;
 }

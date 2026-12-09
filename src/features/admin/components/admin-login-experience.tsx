@@ -491,7 +491,13 @@ export function AdminLoginExperience({
                     </div>
                   ) : null}
 
-                  <form className="mt-6 space-y-5" noValidate onSubmit={handleRequestOtp}>
+                  <form
+                    action="/api/admin/auth/request-otp"
+                    className="mt-6 space-y-5"
+                    method="post"
+                    noValidate
+                    onSubmit={handleRequestOtp}
+                  >
                     <div className="space-y-1.5">
                       <label
                         className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#43433E]"
@@ -611,7 +617,13 @@ export function AdminLoginExperience({
                     </div>
                   ) : null}
 
-                  <form className="mt-6 space-y-5" noValidate onSubmit={handleVerifyOtp}>
+                  <form
+                    action="/api/admin/auth/verify-otp"
+                    className="mt-6 space-y-5"
+                    method="post"
+                    noValidate
+                    onSubmit={handleVerifyOtp}
+                  >
                     <div className="space-y-2">
                       <span
                         className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#43433E]"

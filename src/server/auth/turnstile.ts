@@ -104,14 +104,12 @@ export async function verifyTurnstileToken(
 
   if (
     input.expectedAction &&
-    typeof data.action === "string" &&
-    data.action.length > 0 &&
     data.action !== input.expectedAction
   ) {
     throw new AppError({
       code: ERROR_CODES.FORBIDDEN,
       publicMessage: "Security verification mismatch. Please refresh and try again.",
-      internalMessage: `Turnstile action mismatch: expected ${input.expectedAction}, received ${data.action}.`,
+      internalMessage: "Turnstile action was missing or did not match the expected action.",
     });
   }
 

@@ -16,6 +16,12 @@
       "migrations_dir": "drizzle"
     }
   ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["security@sakshamshakya.in"]
+    }
+  ],
   "observability": {
     "enabled": true
   }

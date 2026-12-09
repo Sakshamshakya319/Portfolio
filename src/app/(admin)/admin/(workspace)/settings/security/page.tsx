@@ -89,7 +89,7 @@ export default async function AdminSecuritySettingsPage() {
             Infrastructure &amp; Runtime Probes
           </p>
           <p className="mt-0.5 text-xs text-[#545954]">
-            Inspect live Postgres, S3, and SMTP transport checks on System Health.
+            Inspect live Postgres, S3, and Cloudflare Email Service checks on System Health.
           </p>
         </div>
         <Link

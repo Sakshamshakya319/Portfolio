@@ -11,6 +11,18 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["security@sakshamshakya.in"]
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_APP_URL": "https://sakshamshakya.in",
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGmIenEjCs3Co6g7",
+    "AWS_REGION": "ap-southeast-1",
+    "AWS_S3_BUCKET": "living-portfolio-media",
+  },
   "observability": {
     "enabled": true
   }

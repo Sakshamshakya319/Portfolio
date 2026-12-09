@@ -1,8 +1,7 @@
 import "server-only";
 import { HeadBucketCommand } from "@aws-sdk/client-s3";
-import nodemailer from "nodemailer";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { createNeonSqlClient } from "@/server/db/neon";
-import { parseSmtpConfig } from "@/server/email/mailer";
 import {
   createStorageS3Client,
   readStorageConfigFromEnv,
@@ -38,7 +37,7 @@ export type SystemHealthSnapshot = Readonly<{
 
 /**
  * Probes actual operational status of Neon Postgres, Neon Auth config, S3 object storage,
- * SMTP transport verification, and Cloudflare Workers runtime compatibility without exposing secrets.
+ * Cloudflare Email Service binding, and Workers runtime compatibility without exposing secrets.
  */
 export async function collectSystemHealthSnapshot(): Promise<SystemHealthSnapshot> {
   const checkedAt = new Date().toISOString();
@@ -142,60 +141,22 @@ export async function collectSystemHealthSnapshot(): Promise<SystemHealthSnapsho
     };
   }
 
-  // 4. Email OTP Delivery & Cloudflare Workers Runtime Check
-  let smtpProbe: SystemServiceProbe;
+  // 4. Cloudflare Email Service binding presence; this check never sends an email.
+  let emailBindingConfigured = false;
   try {
-    const smtpConfig = parseSmtpConfig({
-      host: process.env.SMTP_HOST,
-      port: process.env.SMTP_PORT,
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    });
-
-    if (isWorkersRuntime) {
-      smtpProbe = {
-        id: "smtp-otp",
-        name: "Email OTP Delivery",
-        status: "configured",
-        summary: `Configured (${smtpConfig.host}:${smtpConfig.port}) — Workers TCP caveat`,
-        detail:
-          "Nodemailer TCP sockets require Node.js runtime; Cloudflare Workers V8 isolates block standard Node net.connect unless bridged via HTTP email API or cloudflare:sockets.",
-      };
-    } else {
-      const transporter = nodemailer.createTransport({
-        host: smtpConfig.host,
-        port: smtpConfig.port,
-        secure: smtpConfig.secure,
-        auth: { user: smtpConfig.user, pass: smtpConfig.pass },
-        connectionTimeout: 5000,
-      });
-      const start = Date.now();
-      await transporter.verify();
-      smtpProbe = {
-        id: "smtp-otp",
-        name: "Email OTP Delivery",
-        status: "operational",
-        summary: `SMTP verified (${smtpConfig.host}:${smtpConfig.port})`,
-        detail:
-          "Live SMTP handshake and credential check succeeded in current Node.js runtime.",
-        latencyMs: Date.now() - start,
-      };
-    }
-  } catch (err) {
-    const rawMsg = err instanceof Error ? err.message : "";
-    const isAuthRejected = rawMsg.includes("535") || rawMsg.includes("EAUTH");
-    smtpProbe = {
-      id: "smtp-otp",
-      name: "Email OTP Delivery",
-      status: "unavailable",
-      summary: isAuthRejected
-        ? "SMTP authentication rejected (535 BadCredentials)"
-        : "SMTP unreachable or incomplete configuration",
-      detail: isAuthRejected
-        ? "Configured SMTP credentials were rejected by the mail server. Update `SMTP_PASS` with an active Google App Password."
-        : "Email transport could not verify against the configured SMTP host/port.",
-    };
+    emailBindingConfigured = Boolean((await getCloudflareContext({ async: true })).env.EMAIL);
+  } catch {
+    emailBindingConfigured = false;
   }
+  const emailProbe: SystemServiceProbe = {
+    id: "cloudflare-email",
+    name: "Cloudflare Email Service",
+    status: emailBindingConfigured ? "configured" : "unavailable",
+    summary: emailBindingConfigured ? "EMAIL binding configured" : "EMAIL binding unavailable",
+    detail: emailBindingConfigured
+      ? "Native Cloudflare Email Service binding is available for OTP delivery. This health check does not send a message."
+      : "Add the EMAIL send_email binding to the active Cloudflare Worker configuration.",
+  };
 
   // 5. Turnstile & Workers compatibility summary
   const turnstileConfigured = Boolean(
@@ -234,9 +195,7 @@ export async function collectSystemHealthSnapshot(): Promise<SystemHealthSnapsho
     { key: "AWS_S3_BUCKET", configured: Boolean(process.env.AWS_S3_BUCKET?.trim()), purpose: "Target media storage bucket name" },
     { key: "AWS_ACCESS_KEY_ID", configured: Boolean(process.env.AWS_ACCESS_KEY_ID?.trim()), purpose: "S3 access key credential" },
     { key: "AWS_SECRET_ACCESS_KEY", configured: Boolean(process.env.AWS_SECRET_ACCESS_KEY?.trim()), purpose: "S3 secret key credential" },
-    { key: "SMTP_HOST", configured: Boolean(process.env.SMTP_HOST?.trim()), purpose: "Outbound OTP mail server" },
-    { key: "SMTP_USER", configured: Boolean(process.env.SMTP_USER?.trim()), purpose: "Outbound OTP sender email" },
-    { key: "SMTP_PASS", configured: Boolean(process.env.SMTP_PASS?.trim()), purpose: "Outbound OTP SMTP password" },
+    { key: "EMAIL", configured: emailBindingConfigured, purpose: "Cloudflare Email Service binding" },
   ];
 
   return {
@@ -246,7 +205,7 @@ export async function collectSystemHealthSnapshot(): Promise<SystemHealthSnapsho
       dbProbe,
       authProbe,
       storageProbe,
-      smtpProbe,
+      emailProbe,
       turnstileProbe,
       workerProbe,
     ],
