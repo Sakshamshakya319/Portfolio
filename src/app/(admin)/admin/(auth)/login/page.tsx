@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { IMPLEMENTED_ADMIN_ROUTES } from "@/constants/routes";
 import { AdminLoginExperience } from "@/features/admin/components/admin-login-experience";
+import { hasSensitiveAuthQueryKey } from "@/lib/auth/sensitive-auth-query";
 import { resolveSafeInternalRedirect } from "@/lib/routes/paths";
 import { getVerifiedAdminSession } from "@/server/auth/session";
 
@@ -11,12 +12,16 @@ type AdminLoginPageProps = Readonly<{
 }>;
 
 export default async function AdminLoginPage({ searchParams }: AdminLoginPageProps) {
+  const params = await searchParams;
+  if (hasSensitiveAuthQueryKey(params)) {
+    redirect("/admin/login");
+  }
+
   const admin = await getVerifiedAdminSession();
   if (admin) {
     redirect(IMPLEMENTED_ADMIN_ROUTES.dashboard);
   }
 
-  const params = await searchParams;
   const rawNext = typeof params.next === "string" ? params.next : null;
   const candidateRedirect = resolveSafeInternalRedirect(
     rawNext,
